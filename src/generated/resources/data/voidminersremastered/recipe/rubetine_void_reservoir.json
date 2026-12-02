@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "void_reservoir.rubetine"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "voidminersremastered:rubetine_block"
+    },
+    "C": {
+      "item": "voidminersremastered:rubetine"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "P": {
+      "item": "voidminersremastered:frame_base"
+    },
+    "X": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "pattern": [
+    "CXC",
+    "XPX",
+    "BOB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "voidminersremastered:rubetine_void_reservoir"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "nanobot_beacon_personal.rubetine"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_spire": {
+      "conditions": {
+        "items": [
+          {
+            "items": "voidminersremastered:rubetine_nanite_spire"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "voidminersremastered:rubetine_nanite_tether"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_spire"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "voidminersremastered:rubetine_nanite_tether"
+    ]
+  }
+}

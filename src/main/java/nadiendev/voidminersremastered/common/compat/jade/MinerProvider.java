@@ -7,6 +7,8 @@ import nadiendev.voidminersremastered.world.block.entity.HaltReason;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import nadiendev.voidminersremastered.expansion.mining.MinerKind;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import snownee.jade.api.BlockAccessor;
@@ -70,6 +72,29 @@ public enum MinerProvider implements IBlockComponentProvider, IServerDataProvide
             tooltip.add(reason);
         }
 
+        // mining expansion: kind modifiers (Void Resourceful Laser), resonator, heat
+        if (serverData.getBoolean("NeedsKind")) {
+            tooltip.add(Component.translatable("jade.voidminers.mining.needs_kind"));
+        } else if (!serverData.getString("Kinds").isEmpty()) {
+            MutableComponent kinds = Component.empty();
+            for (String id : serverData.getString("Kinds").split(",")) {
+                if (id.isEmpty()) continue;
+                if (!kinds.getSiblings().isEmpty()) kinds.append(Component.literal(", "));
+                kinds.append(Component.translatable("gui.voidminers.mining.kind." + id));
+            }
+            tooltip.add(Component.translatable("jade.voidminers.mining.kinds", kinds));
+        }
+        if (serverData.contains("Resonator")) {
+            ResourceLocation resonatorId = ResourceLocation.tryParse(serverData.getString("Resonator"));
+            if (resonatorId != null && BuiltInRegistries.ITEM.get(resonatorId) != Items.AIR) {
+                tooltip.add(Component.translatable("jade.voidminers.mining.resonator",
+                        BuiltInRegistries.ITEM.get(resonatorId).getDescription(), serverData.getInt("ResonatorCharges")));
+            }
+        }
+        if (serverData.contains("Heat") && serverData.getFloat("Heat") > 0.05f) {
+            tooltip.add(Component.translatable("jade.voidminers.mining.heat", String.format("%.1f", serverData.getFloat("Heat"))));
+        }
+
         if (serverData.contains("Progress") && serverData.contains("MaxProgress")) {
             int progress = serverData.getInt("Progress");
             int maxProgress = serverData.getInt("MaxProgress");
@@ -101,6 +126,16 @@ public enum MinerProvider implements IBlockComponentProvider, IServerDataProvide
 
         tag.putInt("Progress", miner.getProgress());
         tag.putInt("MaxProgress", miner.getMaxProgress());
+
+        if (!miner.getResonator().isEmpty() && miner.getResonatorCharges() > 0) {
+            tag.putString("Resonator", BuiltInRegistries.ITEM.getKey(miner.getResonator().getItem()).toString());
+            tag.putInt("ResonatorCharges", miner.getResonatorCharges());
+        }
+        tag.putFloat("Heat", miner.getHeat());
+        tag.putBoolean("NeedsKind", miner.isMissingKindModifier());
+        if (miner.kind() == MinerKind.LASER) {
+            tag.putString("Kinds", String.join(",", miner.getActiveKinds().stream().map(kind -> kind.id).toList()));
+        }
     }
 
     @Override

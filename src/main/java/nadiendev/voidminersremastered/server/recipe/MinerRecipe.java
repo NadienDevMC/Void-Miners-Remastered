@@ -10,6 +10,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import nadiendev.voidminersremastered.VoidMinersRemastered;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -27,17 +28,26 @@ import javax.annotation.Nullable;
 import java.util.stream.Stream;
 
 public class MinerRecipe implements Recipe<RecipeInput> {
+    /** Kind of the original Void Miner. Other kinds: "resource", "botanic", "mob". */
+    public static final String DEFAULT_KIND = "ore";
+
     private final WeightedStack output;
     private final int minTier;
     private final boolean allowHigherTiers;
     private final ResourceKey<Level> dimension;
+    private final String kind;
     private ResourceLocation id;
 
     public MinerRecipe(WeightedStack output, int minTier, boolean allowHigherTiers, ResourceKey<Level> dimension) {
+        this(output, minTier, allowHigherTiers, dimension, DEFAULT_KIND);
+    }
+
+    public MinerRecipe(WeightedStack output, int minTier, boolean allowHigherTiers, ResourceKey<Level> dimension, String kind) {
         this.output = output;
         this.minTier = minTier;
         this.allowHigherTiers = allowHigherTiers;
         this.dimension = dimension;
+        this.kind = kind == null || kind.isEmpty() ? DEFAULT_KIND : kind;
     }
 
     public void setId(ResourceLocation id) {
@@ -63,6 +73,22 @@ public class MinerRecipe implements Recipe<RecipeInput> {
 
     public int minTier() {
         return minTier;
+    }
+
+    /** Miner family that uses this recipe ("ore", "resource", "botanic", "mob"). */
+    public String kind() {
+        return kind;
+    }
+
+    /** True if a miner of this kind and tier can roll this recipe (any dimension). */
+    public boolean appliesTo(String minerKind, int tier) {
+        if (!kind.equals(minerKind)) return false;
+        return allowHigherTiers ? minTier <= tier : minTier == tier;
+    }
+
+    /** True if a miner of this kind and tier placed in this dimension can roll this recipe. */
+    public boolean appliesTo(String minerKind, int tier, ResourceKey<Level> minerDimension) {
+        return dimension.equals(minerDimension) && appliesTo(minerKind, tier);
     }
 
     @Override
@@ -108,7 +134,8 @@ public class MinerRecipe implements Recipe<RecipeInput> {
                         WeightedStack.CODEC.fieldOf("output").forGetter(recipe -> recipe.output),
                         Codec.INT.fieldOf("minTier").forGetter(recipe -> recipe.minTier),
                         Codec.BOOL.optionalFieldOf("allowHigherTiers", true).forGetter(recipe -> recipe.allowHigherTiers),
-                        ResourceKey.codec(Registries.DIMENSION).fieldOf("dimension").forGetter(recipe -> recipe.dimension)
+                        ResourceKey.codec(Registries.DIMENSION).fieldOf("dimension").forGetter(recipe -> recipe.dimension),
+                        Codec.STRING.optionalFieldOf("kind", DEFAULT_KIND).forGetter(recipe -> recipe.kind)
                 ).apply(instance, MinerRecipe::new)
         );
 
@@ -119,11 +146,12 @@ public class MinerRecipe implements Recipe<RecipeInput> {
                         Codec.DOUBLE.optionalFieldOf("weight", 1.0).forGetter(recipe -> (double)recipe.output.weight),
                         Codec.INT.fieldOf("minTier").forGetter(recipe -> recipe.minTier),
                         Codec.BOOL.optionalFieldOf("allowHigherTiers", true).forGetter(recipe -> recipe.allowHigherTiers),
-                        ResourceKey.codec(Registries.DIMENSION).optionalFieldOf("dimension", Level.OVERWORLD).forGetter(recipe -> recipe.dimension)
-                ).apply(instance, (item, count, weight, minTier, allowHigher, dim) -> {
+                        ResourceKey.codec(Registries.DIMENSION).optionalFieldOf("dimension", Level.OVERWORLD).forGetter(recipe -> recipe.dimension),
+                        Codec.STRING.optionalFieldOf("kind", DEFAULT_KIND).forGetter(recipe -> recipe.kind)
+                ).apply(instance, (item, count, weight, minTier, allowHigher, dim, kind) -> {
                     ItemStack stack = item.copy();
                     stack.setCount(count);
-                    return new MinerRecipe(new WeightedStack(stack, weight.floatValue()), minTier, allowHigher, dim);
+                    return new MinerRecipe(new WeightedStack(stack, weight.floatValue()), minTier, allowHigher, dim, kind);
                 })
         );
 
@@ -169,8 +197,9 @@ public class MinerRecipe implements Recipe<RecipeInput> {
             int minTier = buffer.readInt();
             boolean allowHigherTiers = buffer.readBoolean();
             ResourceKey<Level> dimension = buffer.readResourceKey(Registries.DIMENSION);
+            String kind = buffer.readUtf();
 
-            return new MinerRecipe(output, minTier, allowHigherTiers, dimension);
+            return new MinerRecipe(output, minTier, allowHigherTiers, dimension, kind);
         }
 
         private static void toNetwork(RegistryFriendlyByteBuf buffer, MinerRecipe recipe) {
@@ -178,6 +207,7 @@ public class MinerRecipe implements Recipe<RecipeInput> {
             buffer.writeInt(recipe.minTier);
             buffer.writeBoolean(recipe.allowHigherTiers);
             buffer.writeResourceKey(recipe.dimension);
+            buffer.writeUtf(recipe.kind);
         }
     }
 
@@ -187,13 +217,15 @@ public class MinerRecipe implements Recipe<RecipeInput> {
         private final boolean allowHigherTiers;
         private final ResourceLocation id;
         private final ResourceKey<Level> dimension;
+        private final String kind;
 
-        private Builder(WeightedStack output, int minTier, boolean allowHigherTiers, ResourceLocation id, ResourceKey<Level> dimension) {
+        private Builder(WeightedStack output, int minTier, boolean allowHigherTiers, ResourceLocation id, ResourceKey<Level> dimension, String kind) {
             this.output = output;
             this.minTier = minTier;
             this.id = id;
             this.allowHigherTiers = allowHigherTiers;
             this.dimension = dimension;
+            this.kind = kind;
         }
 
         public static Builder builder(WeightedStack output, int minTier, ResourceKey<Level> dimension) {
@@ -201,12 +233,23 @@ public class MinerRecipe implements Recipe<RecipeInput> {
         }
 
         public static Builder builder(WeightedStack output, int minTier, boolean allowHigherTiers, ResourceKey<Level> dimension) {
-            ResourceLocation itemId = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(output.stack.getItem());
+            ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(output.stack.getItem());
             ResourceLocation recipeId = ResourceLocation.fromNamespaceAndPath(
                     VoidMinersRemastered.MODID,
                     dimension.location().getPath() + "/tier" + minTier + "_miner/" + itemId.getPath()
             );
-            return new Builder(output, minTier, allowHigherTiers, recipeId, dimension);
+            return new Builder(output, minTier, allowHigherTiers, recipeId, dimension, DEFAULT_KIND);
+        }
+
+        /** Builder for another miner family; id: {@code <kind>/<dimension>/tier<N>/<namespace>/<item>}. */
+        public static Builder builder(WeightedStack output, int minTier, boolean allowHigherTiers, ResourceKey<Level> dimension, String kind) {
+            if (DEFAULT_KIND.equals(kind)) return builder(output, minTier, allowHigherTiers, dimension);
+            ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(output.stack.getItem());
+            ResourceLocation recipeId = ResourceLocation.fromNamespaceAndPath(
+                    VoidMinersRemastered.MODID,
+                    kind + "/" + dimension.location().getPath() + "/tier" + minTier + "/" + itemId.getNamespace() + "/" + itemId.getPath()
+            );
+            return new Builder(output, minTier, allowHigherTiers, recipeId, dimension, kind);
         }
 
         @Override
@@ -226,7 +269,7 @@ public class MinerRecipe implements Recipe<RecipeInput> {
 
         @Override
         public void save(RecipeOutput pRecipeOutput, ResourceLocation pId) {
-            MinerRecipe recipe = new MinerRecipe(this.output, this.minTier, this.allowHigherTiers, this.dimension);
+            MinerRecipe recipe = new MinerRecipe(this.output, this.minTier, this.allowHigherTiers, this.dimension, this.kind);
             pRecipeOutput.accept(pId, recipe, null);
         }
 

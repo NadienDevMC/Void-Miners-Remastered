@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "face_configurator"
+    }
+  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
     "hasItem": {

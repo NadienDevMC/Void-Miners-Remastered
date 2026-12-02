@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "tempest_collector.azurine"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "voidminersremastered:azurine"
+    },
+    "M": {
+      "item": "voidminersremastered:verdium_rainfall_condenser"
+    },
+    "W": {
+      "item": "minecraft:prismarine_shard"
+    }
+  },
+  "pattern": [
+    "CWC",
+    "WMW",
+    "CWC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "voidminersremastered:azurine_rainfall_condenser"
+  }
+}

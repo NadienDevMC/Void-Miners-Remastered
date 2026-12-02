@@ -1,9 +1,16 @@
 package nadiendev.voidminersremastered.common.compat.jei;
 
 import nadiendev.voidminersremastered.VoidMinersRemastered;
+import nadiendev.voidminersremastered.expansion.mining.MinerKind;
+import nadiendev.voidminersremastered.expansion.mining.MiningContent;
 import nadiendev.voidminersremastered.init.CrystalSet;
 import nadiendev.voidminersremastered.server.recipe.MinerRecipe;
+import nadiendev.voidminersremastered.config.FeatureConfig;
 import mezz.jei.api.IModPlugin;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.runtime.IJeiRuntime;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.ItemStack;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
@@ -11,6 +18,7 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.level.block.Block;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -18,6 +26,7 @@ import java.util.List;
 
 @mezz.jei.api.JeiPlugin
 public class JeiPlugin implements IModPlugin {
+    /** Every miner category: Void Miner tiers first, then Void Quarry / Grove / Reaper tiers (enabled families only). */
     List<MinerCategory> tiers = new ArrayList<>();
 
     @Override
@@ -25,19 +34,27 @@ public class JeiPlugin implements IModPlugin {
         return ResourceLocation.fromNamespaceAndPath(VoidMinersRemastered.MODID, "jei_plugin");
     }
 
+    private static Block controller(MinerKind kind, int index) {
+        if (kind == MinerKind.ORE) return CrystalSet.sets().get(index).CONTROLLER.get();
+        return MiningContent.LASERS.get(index).get();
+    }
+
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         List<CrystalSet> sets = CrystalSet.sets();
         tiers = new ArrayList<>();
-        for (int i = 0; i < sets.size(); i++) {
-            CrystalSet set = sets.get(i);
-            tiers.add(
-                new MinerCategory(
-                    registration.getJeiHelpers().getGuiHelper(),
-                    set.CONTROLLER.get(),
-                    i + 1
-                )
-            );
+        for (MinerKind kind : List.of(MinerKind.ORE, MinerKind.RESOURCE, MinerKind.BOTANIC, MinerKind.MOB)) {
+            if (kind != MinerKind.ORE && !FeatureConfig.isEnabled(kind.featureRoot)) continue;
+            for (int i = 0; i < sets.size(); i++) {
+                tiers.add(
+                    new MinerCategory(
+                        registration.getJeiHelpers().getGuiHelper(),
+                        controller(kind, i),
+                        i + 1,
+                        kind
+                    )
+                );
+            }
         }
 
         registration.addRecipeCategories(
@@ -58,31 +75,25 @@ public class JeiPlugin implements IModPlugin {
                 })
                 .toList();
 
-        for (int i = 0; i < tiers.size(); i++) {
-            addRecipeToTier(i, minerRecipes, registration);
+        for (MinerCategory category : tiers) {
+            category.setAllRecipes(minerRecipes);
+            addRecipeToCategory(category, minerRecipes, registration);
         }
     }
 
-    public void addRecipeToTier(int tier, List<MinerRecipe> recipes, IRecipeRegistration registration) {
+    public void addRecipeToCategory(MinerCategory category, List<MinerRecipe> recipes, IRecipeRegistration registration) {
 
         Comparator<MinerRecipe> alphabetical = Comparator.comparing(MinerRecipe::dimension);
         Comparator<MinerRecipe> weight = Comparator.comparing((recipe) -> recipe.output().weight);
         weight = weight.reversed();
 
-        List<MinerRecipe> foundRecipes = recipes.stream().filter(
-                        recipe -> {
-                            if (recipe.allowHigherTiers()){
-                                return recipe.minTier() <= tier + 1;
-                            } else {
-                                return recipe.minTier() == tier + 1;
-                            }
-                        }
-                ).sorted(
-                        alphabetical.thenComparing(weight))
+        List<MinerRecipe> foundRecipes = recipes.stream()
+                .filter(category::accepts)
+                .sorted(alphabetical.thenComparing(weight))
                 .toList();
 
         registration.addRecipes(
-                tiers.get(tier).getRecipeType(),
+                category.getRecipeType(),
                 foundRecipes
         );
     }
@@ -90,17 +101,35 @@ public class JeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        List<CrystalSet> allSets = CrystalSet.sets();
-        for (int i = 0; i < allSets.size(); i++) {
-            CrystalSet set = allSets.get(i);
+        for (MinerCategory category : tiers) {
             registration.addRecipeCatalyst(
-                set.CONTROLLER.get().asItem().getDefaultInstance(),
-                tiers.get(i).getRecipeType()
+                category.blockIcon.asItem().getDefaultInstance(),
+                category.getRecipeType()
             );
+            // laser categories: the kind modifier that unlocks the kind is a catalyst too (if its feature is on)
+            if (category.kind != MinerKind.ORE && FeatureConfig.isEnabled(category.kind.featureRoot)) {
+                registration.addRecipeCatalyst(
+                    new ItemStack(MiningContent.KIND_MODIFIERS.get(category.kind).get()),
+                    category.getRecipeType()
+                );
+            }
         }
     }
 
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+    }
+
+    /** Hides every item whose feature is disabled in voidminers-features.json5. */
+    @Override
+    public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
+        List<ItemStack> hidden = BuiltInRegistries.ITEM.stream()
+                .filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(VoidMinersRemastered.MODID))
+                .filter(item -> !FeatureConfig.isItemEnabled(item))
+                .map(ItemStack::new)
+                .toList();
+        if (!hidden.isEmpty()) {
+            jeiRuntime.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, hidden);
+        }
     }
 }

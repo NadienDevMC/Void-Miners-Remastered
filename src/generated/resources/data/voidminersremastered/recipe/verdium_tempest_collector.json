@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "tempest_collector.verdium"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "voidminersremastered:verdium_block"
+    },
+    "C": {
+      "item": "voidminersremastered:verdium"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "P": {
+      "item": "voidminersremastered:citrinetine_tempest_collector"
+    },
+    "X": {
+      "item": "minecraft:lightning_rod"
+    }
+  },
+  "pattern": [
+    "CXC",
+    "XPX",
+    "BOB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "voidminersremastered:verdium_tempest_collector"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "resourceful_laser.modifier.mob"
+    }
+  ],
+  "type": "voidminersremastered:miner",
+  "dimension": "minecraft:the_end",
+  "kind": "mob",
+  "minTier": 8,
+  "output": {
+    "stack": {
+      "count": 1,
+      "id": "minecraft:elytra"
+    },
+    "weight": 0.1
+  }
+}

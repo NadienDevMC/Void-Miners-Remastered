@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "catalysts.star_resonator"
+    },
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "umbraline"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "R": {
+      "item": "minecraft:nether_star"
+    },
+    "U": {
+      "item": "voidminersremastered:umbraline_shard"
+    }
+  },
+  "pattern": [
+    "DUD",
+    "URU",
+    "DUD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "voidminersremastered:star_resonator"
+  }
+}

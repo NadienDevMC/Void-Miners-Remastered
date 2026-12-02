@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "resourceful_laser.modifier.botanic"
+    },
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "umbraline"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "minecraft:moss_block"
+    },
+    "S": {
+      "item": "minecraft:oak_sapling"
+    },
+    "U": {
+      "item": "voidminersremastered:umbraline_shard"
+    }
+  },
+  "pattern": [
+    "USU",
+    "SMS",
+    "USU"
+  ],
+  "result": {
+    "count": 1,
+    "id": "voidminersremastered:botanic_modifier"
+  }
+}

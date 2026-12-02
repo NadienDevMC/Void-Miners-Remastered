@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "nanobot_effect.strength"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "I": {
+      "item": "minecraft:blaze_powder"
+    },
+    "N": {
+      "item": "voidminersremastered:null_modifier"
+    }
+  },
+  "pattern": [
+    "GIG",
+    "INI",
+    "GIG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "voidminersremastered:nanite_strength_modifier"
+  }
+}

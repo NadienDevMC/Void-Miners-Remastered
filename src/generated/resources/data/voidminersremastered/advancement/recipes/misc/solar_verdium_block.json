@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "solar_panel.verdium"
+    }
+  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
     "hasItem": {

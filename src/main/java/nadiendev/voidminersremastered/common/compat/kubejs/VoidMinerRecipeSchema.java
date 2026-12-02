@@ -33,6 +33,12 @@ public interface VoidMinerRecipeSchema {
         .key("allowHigherTiers", ComponentRole.OTHER)
         .optional(true)
         .alwaysWrite();
+
+    /** Miner family: "ore" (Void Miner, default), "resource" (Void Quarry), "botanic" (Void Grove), "mob" (Void Reaper). */
+    RecipeKey<String> KIND = StringComponent.STRING
+        .key("kind", ComponentRole.OTHER)
+        .optional("ore")
+        .alwaysWrite();
     
-    RecipeSchema SCHEMA = new RecipeSchema(ITEM, DIMENSION, MIN_TIER, WEIGHT, COUNT, ALLOW_HIGHER_TIERS);
+    RecipeSchema SCHEMA = new RecipeSchema(ITEM, DIMENSION, MIN_TIER, WEIGHT, COUNT, ALLOW_HIGHER_TIERS, KIND);
 }

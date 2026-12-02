@@ -350,3 +350,21 @@ StartupEvents.registry("item", event => {
   event.createCustom("kubejs:custom_storage_upgrade", () => new $MaxStorageUpgradeItem(5, new $IProperties())) // change the 5 to the number of slots you want
 })
 ```
+
+---
+
+## New Additions (4.0.0)
+
+### Miner recipe `kind`
+`voidminersremastered:miner` recipes accept an optional `kind` (default `"ore"`): `"ore"` (Void Miner), `"resource"` (Stone Modifier), `"botanic"` (Botanic Modifier) or `"mob"` (Mob Drops Modifier). The Void Resourceful Laser mines the union of the kinds of the modifiers installed in its structure.
+
+```javascript
+event.recipes.voidminersremastered.miner('minecraft:sand', 'minecraft:overworld', 1)
+    .kind('resource')
+    .weight(10.0);
+```
+
+### Switching content on and off
+`config/voidminers-features.json5` has one switch per machine, tier and item (`"void_miner.rubetine": false`, `"solar_panel": false`, `"cooling": true`, ...). A disabled feature stays registered (worlds never lose blocks) but is hidden from the creative tab and JEI, loses its recipes and stops working. Maintenance and cooling (`"cooling"`) are off by default.
+
+Each module also has its own config file: `voidminers-energy.json5`, `voidminers-nanobots.json5`, `voidminers-mining.json5`, `voidminers-tools.json5`.

@@ -1,0 +1,42 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "umbraline"
+    },
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "void_miner.amethystine"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "voidminersremastered:umbraline/amethystine_speed_modifier"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_umbraline": {
+      "conditions": {
+        "items": [
+          {
+            "items": "voidminersremastered:umbraline_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_umbraline"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "voidminersremastered:umbraline/amethystine_speed_modifier"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "resourceful_laser.modifier.stone"
+    },
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "umbraline"
+    }
+  ],
+  "type": "voidminersremastered:miner",
+  "dimension": "minecraft:the_nether",
+  "kind": "resource",
+  "minTier": 1,
+  "output": {
+    "stack": {
+      "count": 1,
+      "id": "voidminersremastered:umbraline_shard"
+    },
+    "weight": 1.0
+  }
+}

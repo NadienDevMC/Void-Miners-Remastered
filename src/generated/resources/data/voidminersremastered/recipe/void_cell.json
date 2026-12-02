@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "void_reservoir"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "pattern": [
+    "QRQ",
+    "RER",
+    "QRQ"
+  ],
+  "result": {
+    "count": 2,
+    "id": "voidminersremastered:void_cell"
+  }
+}

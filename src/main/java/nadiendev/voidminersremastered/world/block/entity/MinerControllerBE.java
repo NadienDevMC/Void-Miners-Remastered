@@ -1,7 +1,15 @@
 package nadiendev.voidminersremastered.world.block.entity;
 
 import nadiendev.voidminersremastered.VoidMinersRemastered;
+import nadiendev.voidminersremastered.config.FeatureConfig;
 import nadiendev.voidminersremastered.config.MinerConfigLoader;
+import nadiendev.voidminersremastered.expansion.energy.heat.HeatApi;
+import nadiendev.voidminersremastered.expansion.mining.MinerKind;
+import nadiendev.voidminersremastered.expansion.mining.laser.KindModifierBlock;
+import nadiendev.voidminersremastered.expansion.mining.augment.MinerAugments;
+import nadiendev.voidminersremastered.expansion.mining.augment.ResonatorItem;
+import nadiendev.voidminersremastered.world.block.MinerControllerBlock;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import nadiendev.voidminersremastered.init.CrystalSet;
 import nadiendev.voidminersremastered.init.ModDataComponents;
 import nadiendev.voidminersremastered.util.ColorUtil;
@@ -49,11 +57,13 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.Set;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class MinerControllerBE extends BlockEntity {
+public class MinerControllerBE extends BlockEntity implements StructureDeconstructable {
 
     public static final int ENERGY_CAPACITY = Integer.MAX_VALUE;
     private static final int BASE_OUTPUT_SLOTS = 9;
@@ -86,6 +96,14 @@ public class MinerControllerBE extends BlockEntity {
     @Nullable
     private Direction exportSide = null;
     private int exportCooldown = 0;
+
+    // Overheating (HeatApi) and Void Resonator (mining expansion)
+    private float heat = 0f;
+    private int coolingPower = 0;
+    private ItemStack resonator = ItemStack.EMPTY;
+    private int resonatorCharges = 0;
+    /** Kind modifiers found around a Void Resourceful Laser (union of their recipe kinds). */
+    private EnumSet<MinerKind> activeKinds = EnumSet.noneOf(MinerKind.class);
 
     private static ItemStackHandler createItemHandler() {
         return new ItemStackHandler(BASE_OUTPUT_SLOTS) {
@@ -130,14 +148,75 @@ public class MinerControllerBE extends BlockEntity {
         super(ModBlockEntities.MINER_CONTROLLER_BE.get(), pPos, pBlockState);
     }
 
+    /** For the other miner families (Void Quarry / Grove / Reaper), which have their own block entity type. */
+    protected MinerControllerBE(BlockEntityType<?> type, BlockPos pPos, BlockState pBlockState) {
+        super(type, pPos, pBlockState);
+    }
+
     public void setup(ResourceLocation structure, String name) {
         this.structure = structure;
         this.name = name;
         setupEnergyStorage();
     }
 
+    /** Miner family (recipe "kind"), taken from the controller block. */
+    public MinerKind kind() {
+        return getBlockState().getBlock() instanceof MinerControllerBlock block ? block.kind() : MinerKind.ORE;
+    }
+
+    /** On/off switch in voidminers-features.json5 ("void_miner.<tier>", "resource_miner.<tier>", ...). */
+    public String featureKey() {
+        return getBlockState().getBlock() instanceof MinerControllerBlock block ? block.featureKey() : MinerKind.ORE.featureKey(String.valueOf(name));
+    }
+
+    /** Energy / duration / consumption for this controller. */
+    public MinerConfigLoader.ControllerConfig controllerConfig() {
+        if (getBlockState().getBlock() instanceof MinerControllerBlock block) {
+            return block.controllerConfig();
+        }
+        return MinerConfigLoader.getInstance().getControllerConfig(name);
+    }
+
+    public String getTierName() {
+        return name;
+    }
+
+    public float getHeat() {
+        return heat;
+    }
+
+    public int getCoolingPower() {
+        return coolingPower;
+    }
+
+    public ItemStack getResonator() {
+        return resonator;
+    }
+
+    public int getResonatorCharges() {
+        return resonatorCharges;
+    }
+
+    /**
+     * Loads resonator items. Only one resonator type at a time; returns how many items were used.
+     */
+    public int loadResonator(ItemStack stack) {
+        if (!(stack.getItem() instanceof ResonatorItem item)) return 0;
+        if (resonatorCharges > 0 && !resonator.isEmpty() && !resonator.is(stack.getItem())) return 0;
+        int perItem = item.chargesPerItem();
+        if (perItem <= 0) return 0;
+        int maxCharges = perItem * 64;
+        int room = (maxCharges - resonatorCharges) / perItem;
+        int used = Math.min(room, stack.getCount());
+        if (used <= 0) return 0;
+        resonator = stack.copyWithCount(1);
+        resonatorCharges += used * perItem;
+        sync();
+        return used;
+    }
+
     public void setupEnergyStorage() {
-        int storage = MinerConfigLoader.getInstance().getControllerConfig(name).energyStorage();
+        int storage = controllerConfig().energyStorage();
 
         if (!MinerConfigLoader.getInstance().ALLOW_NO_ENERGY_MINERS && storage <= 0) storage = ENERGY_CAPACITY;
 
@@ -159,11 +238,23 @@ public class MinerControllerBE extends BlockEntity {
 
     public List<Component> getInteractionTooltip() {
         List<Component> tooltip = new ArrayList<>();
+        int titleColor = Integer.parseInt(ColorUtil.getColorForCrystal(name).getHexColor().substring(1), 16);
+        MutableComponent title = kind() == MinerKind.ORE
+                ? Component.literal(name.toUpperCase() + " MINER").withColor(titleColor)
+                : Component.literal(name.toUpperCase() + " ").withColor(titleColor)
+                        .append(Component.translatable("tooltip.voidminers.mining.kind." + kind().id).withColor(titleColor));
         tooltip.add(Component.literal("═══ ").withStyle(ChatFormatting.GRAY)
-                .append(Component.literal(name.toUpperCase() + " MINER").withColor(Integer.parseInt(ColorUtil.getColorForCrystal(name).getHexColor().substring(1), 16))
+                .append(title
                         .append(Component.literal(" ═══").withStyle(ChatFormatting.GRAY))));
 
         MutableComponent status = Component.translatable("tooltip.voidminers.controller.status.status").withStyle(ChatFormatting.GOLD);
+
+        if (foundStructure && isMissingKindModifier()) {
+            status.append(Component.translatable("tooltip.voidminers.mining.laser.no_kind").withStyle(ChatFormatting.RED));
+            tooltip.add(status);
+            tooltip.add(Component.translatable("tooltip.voidminers.mining.laser.install_kind").withStyle(ChatFormatting.YELLOW));
+            return tooltip;
+        }
 
         switch (haltReason) {
             case NONE:
@@ -264,6 +355,14 @@ public class MinerControllerBE extends BlockEntity {
 
         tooltip.add(getUpgradeInfoText());
 
+        if (!resonator.isEmpty() && resonatorCharges > 0) {
+            tooltip.add(Component.translatable("tooltip.voidminers.mining.controller.resonator").withStyle(ChatFormatting.AQUA)
+                    .append(Component.translatable(resonator.getDescriptionId()).withStyle(ChatFormatting.WHITE))
+                    .append(Component.literal(" (" + resonatorCharges + ")").withStyle(ChatFormatting.GRAY)));
+        }
+
+        HeatApi.appendTooltip(heat, coolingPower, tooltip);
+
         tooltip.add(Component.translatable("tooltip.voidminers.controller.export").withStyle(ChatFormatting.AQUA)
                 .append(exportSide == null
                         ? Component.translatable("tooltip.voidminers.controller.export.none").withStyle(ChatFormatting.WHITE)
@@ -335,6 +434,11 @@ public class MinerControllerBE extends BlockEntity {
         data.putBoolean("foundStructure", foundStructure);
         data.putBoolean("enoughPower", enoughPower);
         if (exportSide != null) data.putString("exportSide", exportSide.getName());
+        data.putFloat("heat", heat);
+        data.putString("kinds", String.join(",", activeKinds.stream().map(k -> k.id).toList()));
+        data.putInt("coolingPower", coolingPower);
+        if (!resonator.isEmpty()) data.put("resonator", resonator.save(pRegistries));
+        data.putInt("resonatorCharges", resonatorCharges);
 
         pTag.put(VoidMinersRemastered.MODID, data);
     }
@@ -397,6 +501,15 @@ public class MinerControllerBE extends BlockEntity {
 
         exportSide = data.contains("exportSide") ? Direction.byName(data.getString("exportSide")) : null;
 
+        heat = data.getFloat("heat");
+        activeKinds = EnumSet.noneOf(MinerKind.class);
+        for (String id : data.getString("kinds").split(",")) {
+            if (!id.isEmpty()) activeKinds.add(MinerKind.byId(id));
+        }
+        coolingPower = data.getInt("coolingPower");
+        resonator = data.contains("resonator") ? ItemStack.parseOptional(pRegistries, data.getCompound("resonator")) : ItemStack.EMPTY;
+        resonatorCharges = data.getInt("resonatorCharges");
+
         recalculateStorageFromUpgrades();
 
         sync();
@@ -441,9 +554,27 @@ public class MinerControllerBE extends BlockEntity {
 
     private long lastProcessedGameTime = Long.MIN_VALUE;
 
+    private boolean workedThisTick = false;
+    private long lastHeatGameTime = Long.MIN_VALUE;
+
     public void tick(Level pLevel, BlockPos pPos, BlockState pState, ResourceLocation structure, String name) {
         if (level == null || level.isClientSide) return;
 
+        // Disabled in voidminers-features.json5: the miner stays in the world but does nothing.
+        if (!FeatureConfig.isEnabled(featureKey())) return;
+
+        long gameTime = level.getGameTime();
+        if (lastHeatGameTime != gameTime) {
+            // once per game tick: heat goes up while it mined last tick, down otherwise
+            heat = HeatApi.updateHeat(heat, kind().heatId, name == null ? "" : name, workedThisTick, coolingPower);
+            workedThisTick = false;
+            lastHeatGameTime = gameTime;
+        }
+
+        tickMiner(pLevel, pPos, pState, structure, name);
+    }
+
+    private void tickMiner(Level pLevel, BlockPos pPos, BlockState pState, ResourceLocation structure, String name) {
         long gameTime = level.getGameTime();
 
         if (!MinerConfigLoader.getInstance().ALLOW_TICK_ACCELERATION) {
@@ -451,8 +582,10 @@ public class MinerControllerBE extends BlockEntity {
             this.lastProcessedGameTime = gameTime;
         }
 
-        // only check dimension once
-        if(!dimensionOK && haltReason != HaltReason.NO_RECIPES_IN_DIMENSION) {
+        // only check dimension once (a laser without kind modifiers has no recipes yet: wait for them)
+        if (isMissingKindModifier()) {
+            dimensionOK = false;
+        } else if(!dimensionOK && haltReason != HaltReason.NO_RECIPES_IN_DIMENSION) {
             if (allRecipes().isEmpty()) {
                 haltReason = HaltReason.NO_RECIPES_IN_DIMENSION;
                 return;
@@ -486,6 +619,11 @@ public class MinerControllerBE extends BlockEntity {
 
         if (!foundStructure) {
             haltReason = HaltReason.STRUCTURE_NOT_FOUND;
+            return;
+        }
+
+        if (isMissingKindModifier()) {
+            haltReason = HaltReason.NONE;
             return;
         }
 
@@ -534,7 +672,13 @@ public class MinerControllerBE extends BlockEntity {
 
         haltReason = HaltReason.NONE;
 
+        // Overheated (HeatApi): no work until it cools down.
+        if (HeatApi.efficiency(heat, kind().heatId) <= 0f) {
+            return;
+        }
+
         progress++;
+        workedThisTick = true;
         energyHandler.removeEnergy(rfPerTick);
         sync();
 
@@ -548,7 +692,18 @@ public class MinerControllerBE extends BlockEntity {
             allOutputs.add(recipe.output().copy());
         }
 
-        ItemStack output = getBoostedStack(applyGemOutput(getWeightedItem(allOutputs, level.random)));
+        // Void Resonator: forces / favours its target and uses one charge.
+        MinerAugments.ResonatorResult resonance = MinerAugments.applyResonator(allOutputs, resonator, resonatorCharges);
+        if (resonance.consumed()) {
+            resonatorCharges--;
+            if (resonatorCharges <= 0) {
+                resonatorCharges = 0;
+                resonator = ItemStack.EMPTY;
+            }
+        }
+
+        ItemStack rolled = resonance.forced() != null ? resonance.forced() : getWeightedItem(allOutputs, level.random);
+        ItemStack output = getBoostedStack(applyGemOutput(rolled));
 
         if(!MinerConfigLoader.getInstance().MINERS_AUTO_EXPORT_INSTEAD_OF_FILLING_THEIR_OWN_INVENTORY) {
             ItemStack remaining;
@@ -630,7 +785,7 @@ public class MinerControllerBE extends BlockEntity {
             mod *= entry.getValue().energy();
         }
 
-        return (int) (MinerConfigLoader.getInstance().getControllerConfig(name).energyConsumptionPerTick() * mod);
+        return (int) (controllerConfig().energyConsumptionPerTick() * mod);
     }
 
     public int getMaxProgress() {
@@ -640,7 +795,13 @@ public class MinerControllerBE extends BlockEntity {
             mod *= entry.getValue().speed();
         }
 
-        return (int) (MinerConfigLoader.getInstance().getControllerConfig(name).duration() / mod);
+        // Overheating slows the miner down (HeatApi efficiency 0..1).
+        float efficiency = HeatApi.efficiency(heat, kind().heatId);
+        if (efficiency > 0f && efficiency < 1f) {
+            mod *= efficiency;
+        }
+
+        return (int) (controllerConfig().duration() / mod);
     }
 
     public float getItemModifierMultiplier() {
@@ -708,18 +869,29 @@ public class MinerControllerBE extends BlockEntity {
             return new ArrayList<>();
         }
 
+        int tier = getMinerTier();
+        Set<MinerKind> kinds = recipeKinds();
+
+        // union of the kinds of every installed kind modifier (just "ore" for the Void Miner)
         return level.getRecipeManager().getAllRecipesFor(MinerRecipe.Type.INSTANCE)
                 .stream()
                 .map(RecipeHolder::value)
-                .filter(recipe -> {
-                    if (recipe.allowHigherTiers()) {
-                        return recipe.minTier() <= MiscUtil.TIER_MAP.get(structure.getPath());
-                    } else {
-                        return recipe.minTier() == MiscUtil.TIER_MAP.get(structure.getPath());
-                    }
-                })
-                .filter(recipe -> recipe.dimension().equals(this.level.dimension()))
+                .filter(recipe -> kinds.stream().anyMatch(kind -> recipe.appliesTo(kind.id, tier, this.level.dimension())))
                 .toList();
+    }
+
+    /** Recipe kinds this controller mines: "ore" for the Void Miner, the installed kind modifiers for the laser. */
+    public Set<MinerKind> recipeKinds() {
+        return kind() == MinerKind.LASER ? activeKinds : EnumSet.of(MinerKind.ORE);
+    }
+
+    public Set<MinerKind> getActiveKinds() {
+        return activeKinds;
+    }
+
+    /** True for a Void Resourceful Laser without any kind modifier installed. */
+    public boolean isMissingKindModifier() {
+        return kind() == MinerKind.LASER && activeKinds.isEmpty();
     }
 
     private boolean isItemValid(ItemStack stack, ItemStack handler) {
@@ -737,6 +909,14 @@ public class MinerControllerBE extends BlockEntity {
 
         assert level != null;
         Containers.dropContents(level, worldPosition, container);
+
+        // unused Void Resonator items
+        if (!resonator.isEmpty() && resonatorCharges > 0 && resonator.getItem() instanceof ResonatorItem item) {
+            int left = resonatorCharges / Math.max(1, item.chargesPerItem());
+            if (left > 0) {
+                Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), resonator.copyWithCount(left));
+            }
+        }
     }
 
     public ItemStack getWeightedItem(List<WeightedStack> items, RandomSource random) {
@@ -828,6 +1008,27 @@ public class MinerControllerBE extends BlockEntity {
 
         modifierMap.clear();
         foundStructure = true;
+        // Cooling blocks sit in modifier slots but are not ModifierBlocks (counted by HeatApi).
+        coolingPower = HeatApi.coolingPower(result.blocks());
+
+        // Void Resourceful Laser: kind modifiers (Stone / Botanic / Mob Drops) in the modifier slots or touching the controller
+        if (kind() == MinerKind.LASER) {
+            EnumSet<MinerKind> found = EnumSet.noneOf(MinerKind.class);
+            for (BlockInWorld block : result.blocks()) {
+                if (block.getState().getBlock() instanceof KindModifierBlock kindModifier) found.add(kindModifier.kind());
+            }
+            for (Direction direction : Direction.values()) {
+                if (pLevel.getBlockState(pPos.relative(direction)).getBlock() instanceof KindModifierBlock kindModifier) {
+                    found.add(kindModifier.kind());
+                }
+            }
+            if (!found.equals(activeKinds)) {
+                activeKinds = found;
+                // the set of recipes changed: check the dimension again
+                dimensionOK = false;
+                if (haltReason == HaltReason.NO_RECIPES_IN_DIMENSION) haltReason = HaltReason.NONE;
+            }
+        }
         result.blocks().stream()
                 .filter(block -> block.getState().getBlock() instanceof ModifierBlock)
                 .forEach(block -> {
@@ -840,6 +1041,16 @@ public class MinerControllerBE extends BlockEntity {
 
     public ResourceLocation getStructure() {
         return structure;
+    }
+
+    @Override
+    public List<BlockPos> structurePositions() {
+        if (level == null || structure == null) return List.of();
+        MultiBlockPattern pattern = MinerMultiblocks.MANAGER.getStructure(structure);
+        if (pattern == null) return List.of();
+        MultiBlockMatchResult result = pattern.matchesWithResult(level, worldPosition, Rotation.NONE);
+        if (result == null) result = pattern.matchesWithResult(level, worldPosition, Rotation.CLOCKWISE_90);
+        return result == null ? List.of() : StructureDeconstructable.positionsOf(result.blocks(), worldPosition);
     }
 
     public void setUpgradeItem(Item item) {

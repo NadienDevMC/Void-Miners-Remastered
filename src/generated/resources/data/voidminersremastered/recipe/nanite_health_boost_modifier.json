@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "nanobot_effect.health_boost"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glistering_melon_slice"
+    },
+    "I": {
+      "item": "minecraft:golden_apple"
+    },
+    "N": {
+      "item": "voidminersremastered:null_modifier"
+    }
+  },
+  "pattern": [
+    "GIG",
+    "INI",
+    "GIG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "voidminersremastered:nanite_health_boost_modifier"
+  }
+}

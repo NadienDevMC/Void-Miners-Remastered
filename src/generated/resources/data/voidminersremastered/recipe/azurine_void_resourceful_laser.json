@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "resourceful_laser.azurine"
+    },
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "umbraline"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "voidminersremastered:azurine_block"
+    },
+    "C": {
+      "item": "voidminersremastered:azurine_miner"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "T": {
+      "item": "minecraft:diamond_pickaxe"
+    },
+    "U": {
+      "item": "voidminersremastered:umbraline_shard"
+    }
+  },
+  "pattern": [
+    "UTU",
+    "GCG",
+    "BOB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "voidminersremastered:azurine_void_resourceful_laser"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "resourceful_laser.modifier.stone"
+    }
+  ],
+  "type": "voidminersremastered:miner",
+  "dimension": "minecraft:the_nether",
+  "kind": "resource",
+  "minTier": 4,
+  "output": {
+    "stack": {
+      "count": 1,
+      "id": "minecraft:crying_obsidian"
+    },
+    "weight": 1.0
+  }
+}

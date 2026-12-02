@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "resourceful_laser.modifier.mob"
+    },
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "umbraline"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "U": {
+      "item": "voidminersremastered:umbraline_shard"
+    }
+  },
+  "pattern": [
+    "UBU",
+    "BEB",
+    "UBU"
+  ],
+  "result": {
+    "count": 1,
+    "id": "voidminersremastered:mob_drops_modifier"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "nanobot_effect.jump_boost"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:slime_ball"
+    },
+    "I": {
+      "item": "minecraft:rabbit_foot"
+    },
+    "N": {
+      "item": "voidminersremastered:null_modifier"
+    }
+  },
+  "pattern": [
+    "GIG",
+    "INI",
+    "GIG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "voidminersremastered:nanite_jump_boost_modifier"
+  }
+}

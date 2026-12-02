@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "tempest_collector.aurantium"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "voidminersremastered:aurantium"
+    },
+    "M": {
+      "item": "voidminersremastered:rubetine_rainfall_condenser"
+    },
+    "W": {
+      "item": "minecraft:prismarine_shard"
+    }
+  },
+  "pattern": [
+    "CWC",
+    "WMW",
+    "CWC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "voidminersremastered:aurantium_rainfall_condenser"
+  }
+}

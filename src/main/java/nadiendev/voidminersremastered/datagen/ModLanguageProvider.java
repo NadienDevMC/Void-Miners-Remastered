@@ -1,6 +1,7 @@
 package nadiendev.voidminersremastered.datagen;
 
 import nadiendev.voidminersremastered.VoidMinersRemastered;
+import nadiendev.voidminersremastered.expansion.ExpansionModules;
 import nadiendev.voidminersremastered.init.ModBlocks;
 import nadiendev.voidminersremastered.init.ModItems;
 import nadiendev.voidminersremastered.init.CrystalSet;
@@ -17,6 +18,9 @@ public class ModLanguageProvider extends LanguageProvider {
     @Override
     protected void addTranslations() {
         this.add("creativetab.voidminers.title", "VoidMiners");
+        this.add("tooltip.voidminers.feature_disabled", "Disabled in the config (voidminers-features.json5).");
+
+        ExpansionModules.forEach(module -> module.addTranslations("en", this::add));
 
         this.add(ModItems.STRUCTURE_BUILDER.get(), "Structure Builder");
         this.add(ModItems.ULTIMATE_STELLAR_CORE.get(), "Ultimate Stellar Core");
@@ -124,6 +128,13 @@ public class ModLanguageProvider extends LanguageProvider {
         this.add("minecraft.the_nether", "The Nether");
         this.add("minecraft.the_end", "The End");
         this.add(ModItems.FACE_CONFIGURATOR.get(), "Face Configurator");
+        this.add(ModItems.STRUCTURE_DECONSTRUCTOR.get(), "Structure Deconstructor");
+        this.add("tooltip.voidminers.structure_deconstructor.instructions", "Sneak + right-click on a Controller with a complete structure to dismantle it and get the blocks back.");
+        this.add("message.voidminers.deconstructor.no_structure", "There is no complete structure to deconstruct.");
+        this.add("message.voidminers.deconstructor.preview", "This would remove %s blocks.");
+        this.add("message.voidminers.deconstructor.hint", "Sneak + right-click to deconstruct the structure.");
+        this.add("message.voidminers.deconstructor.too_big", "The structure has %s blocks, more than the limit of %s per use.");
+        this.add("message.voidminers.deconstructor.done", "Deconstructed %s of %s structure blocks.");
         this.add("tooltip.voidminers.face_configurator", "Right-click a face of a Miner or Solar Controller to set which side it outputs to.\nRight-click the same face again to turn it off.");
         this.add("tooltip.voidminers.controller.export", "⇄ EXPORT: ");
         this.add("tooltip.voidminers.controller.export.all_sides", "All sides (sneak + right-click a face to choose one)");
@@ -333,6 +344,13 @@ public class ModLanguageProvider extends LanguageProvider {
             this.add("item.voidminersremastered.solar_rubetine", "Rubetine Solar");
             this.add("item.voidminersremastered.solar_verdium", "Verdium Solar");
             this.add("item.voidminersremastered.structure_builder", "Constructor de Estructuras");
+            this.add("item.voidminersremastered.structure_deconstructor", "Deconstructor de Estructuras");
+            this.add("tooltip.voidminers.structure_deconstructor.instructions", "Agáchate y haz clic derecho sobre un Controlador con la estructura completa para desmontarla y recuperar los bloques.");
+            this.add("message.voidminers.deconstructor.no_structure", "No hay una estructura completa para deconstruir.");
+            this.add("message.voidminers.deconstructor.preview", "Esto quitaría %s bloques.");
+            this.add("message.voidminers.deconstructor.hint", "Agáchate y haz clic derecho para deconstruir la estructura.");
+            this.add("message.voidminers.deconstructor.too_big", "La estructura tiene %s bloques, más que el límite de %s por uso.");
+            this.add("message.voidminers.deconstructor.done", "Se deconstruyeron %s de %s bloques de la estructura.");
             this.add("item.voidminersremastered.ultimate_stellar_core", "Núcleo Estelar Definitivo");
             this.add("item.voidminersremastered.verdium", "Verdium");
             this.add("jade.voidminers.energy", "Energía: %s / %s FE");
@@ -380,12 +398,12 @@ public class ModLanguageProvider extends LanguageProvider {
             this.add("ad_astra.glacio", "Glacio");
             this.add("minecraft.the_nether", "El Nether");
             this.add("tooltip.voidminers.controller.consumption", "§c⚡ CONSUMO: ");
-            this.add("tooltip.voidminers.controller.duration", "Duración: %d ticks");
+            this.add("tooltip.voidminers.controller.duration", "Duración: ");
             this.add("tooltip.voidminers.controller.efficiency", "☀ EFICIENCIA: ");
             this.add("tooltip.voidminers.controller.efficiency_limited_by_rain", "Eficiencia limitada debido a la lluvia.");
             this.add("tooltip.voidminers.controller.efficiency_limited_by_thunder", "Eficiencia limitada debido a la tormenta.");
             this.add("tooltip.voidminers.controller.efficiency_limited_by_time_of_day", "Eficiencia limitada debido a la hora actual.");
-            this.add("tooltip.voidminers.controller.energy", "Energía: %d rf/t");
+            this.add("tooltip.voidminers.controller.energy", "Energía: ");
             this.add("tooltip.voidminers.controller.generation", "⚡ GENERACIÓN: ");
             this.add("tooltip.voidminers.controller.halt_reason.dimension_not_ok", "§eEste minero no tiene ninguna receta disponible para esta dimensión: %s§d)§e.\nConsulta JEI para ver las recetas / dimensiones disponibles.");
             this.add("tooltip.voidminers.controller.halt_reason.no_bedrock_or_void_view", "¡Asegúrate de que el minero pueda ver el vacío / lecho de roca!\nLa distancia NO importa, solo que el bloque central pueda ver el vacío / lecho de roca.");
@@ -408,16 +426,19 @@ public class ModLanguageProvider extends LanguageProvider {
             this.add("tooltip.voidminers.controller.status.structure_incomplete", "ESTRUCTURA INCOMPLETA");
             this.add("tooltip.voidminers.controller.status.working", "TRABAJANDO");
             this.add("tooltip.voidminers.efficiency", "Eficiencia Solar: %s%%");
-            this.add("tooltip.voidminers.energy", "Modificador de Energía: %dx");
-            this.add("tooltip.voidminers.item", "Modificador de Cantidad de Objetos: %dx");
+            this.add("tooltip.voidminers.energy", "Modificador de Energía: %s%%");
+            this.add("tooltip.voidminers.item", "Modificador de Cantidad de Objetos: %s%%");
             this.add("tooltip.voidminers.max_storage_upgrades", "Haz clic derecho en un minero con esta mejora para aplicarla.\nAumenta el inventario de salida del minero en +%s espacios.\nSolo se aplica el nivel más alto instalado.\nNo acumulable.\nSe consume al usarse.");
-            this.add("tooltip.voidminers.speed", "Modificador de Duración: %dx");
+            this.add("tooltip.voidminers.speed", "Modificador de Duración: %s%%");
             this.add("tooltip.voidminers.structure.weight", "Peso: %d");
             this.add("tooltip.voidminers.structure_builder.instructions", "Agáchate y haz clic derecho sobre un Controlador para construir automáticamente el Multibloque.");
             this.add("tooltip.voidminers.structure_builder.missing_block_in_inventory", "No se pueden colocar los bloques porque no están en tu inventario.\nBloques faltantes:");
             this.add("tooltip.voidminers.structure_builder.unable_to_place_multiblock.1", "No se puede colocar el multibloque porque hay otros bloques en el camino.");
             this.add("tooltip.voidminers.structure_builder.unable_to_place_multiblock.2", "Por favor, despeja el área donde se construirá el multibloque; también puedes agacharte y hacer clic derecho en el Controlador para ver una guía.");
             this.add("tooltip.voidminers.weatherResistance", "Resistencia al Clima: %s%%");
+            this.add("tooltip.voidminers.feature_disabled", "Desactivado en la configuración (voidminers-features.json5).");
+
+            ExpansionModules.forEach(module -> module.addTranslations("es", this::add));
         }
     }
 
@@ -606,12 +627,12 @@ public class ModLanguageProvider extends LanguageProvider {
             this.add("ad_astra.glacio", "グラシオ");
             this.add("minecraft.the_nether", "ネザー");
             this.add("tooltip.voidminers.controller.consumption", "§c⚡ CONSUMPTION: ");
-            this.add("tooltip.voidminers.controller.duration", "掘削間隔: %d ティック");
+            this.add("tooltip.voidminers.controller.duration", "掘削間隔: ");
             this.add("tooltip.voidminers.controller.efficiency", "☀ EFFICIENCY: ");
             this.add("tooltip.voidminers.controller.efficiency_limited_by_rain", "Efficiency limited because of Rain.");
             this.add("tooltip.voidminers.controller.efficiency_limited_by_thunder", "Efficiency limited because of Thunder.");
             this.add("tooltip.voidminers.controller.efficiency_limited_by_time_of_day", "Efficiency limited because of the current time.");
-            this.add("tooltip.voidminers.controller.energy", "エネルギー: %d RF/t");
+            this.add("tooltip.voidminers.controller.energy", "エネルギー: ");
             this.add("tooltip.voidminers.controller.generation", "⚡ GENERATION: ");
             this.add("tooltip.voidminers.controller.halt_reason.dimension_not_ok", "§eThis miner doesn't have any recipes available for this dimension : %s§d)§e.\nCheck JEI for available recipes / dimensions.");
             this.add("tooltip.voidminers.controller.halt_reason.no_bedrock_or_void_view", "Make sure that the miner can see the void / bedrock!\nThe distance does NOT matter, only that the center block can see void / bedrock.");
@@ -634,10 +655,10 @@ public class ModLanguageProvider extends LanguageProvider {
             this.add("tooltip.voidminers.controller.status.structure_incomplete", "STRUCTURE INCOMPLETE");
             this.add("tooltip.voidminers.controller.status.working", "WORKING");
             this.add("tooltip.voidminers.efficiency", "Solar Efficiency: %s%%");
-            this.add("tooltip.voidminers.energy", "エネルギー倍率: %dx");
-            this.add("tooltip.voidminers.item", "アイテム倍率: %dx");
+            this.add("tooltip.voidminers.energy", "エネルギー倍率: %s%%");
+            this.add("tooltip.voidminers.item", "アイテム倍率: %s%%");
             this.add("tooltip.voidminers.max_storage_upgrades", "Right-click a miner with this upgrade to apply it.\nIncreases the miner's output inventory by +%s slots.\nOnly the highest installed tier is applied\nNon-cumulative.\nConsumed on use.");
-            this.add("tooltip.voidminers.speed", "掘削間隔倍率: %dx");
+            this.add("tooltip.voidminers.speed", "掘削間隔倍率: %s%%");
             this.add("tooltip.voidminers.structure.weight", "確率: %d");
             this.add("tooltip.voidminers.structure_builder.instructions", "Sneak + right-click on a Controller to automatically build the Multiblock.");
             this.add("tooltip.voidminers.structure_builder.missing_block_in_inventory", "Unable to place blocks because they are not in your inventory.\nMissing Blocks:");
@@ -832,12 +853,12 @@ public class ModLanguageProvider extends LanguageProvider {
             this.add("ad_astra.glacio", "格拉西奥");
             this.add("minecraft.the_nether", "下界");
             this.add("tooltip.voidminers.controller.consumption", "§c⚡ CONSUMPTION: ");
-            this.add("tooltip.voidminers.controller.duration", "持续时间: %d ticks");
+            this.add("tooltip.voidminers.controller.duration", "持续时间: ");
             this.add("tooltip.voidminers.controller.efficiency", "☀ EFFICIENCY: ");
             this.add("tooltip.voidminers.controller.efficiency_limited_by_rain", "Efficiency limited because of Rain.");
             this.add("tooltip.voidminers.controller.efficiency_limited_by_thunder", "Efficiency limited because of Thunder.");
             this.add("tooltip.voidminers.controller.efficiency_limited_by_time_of_day", "Efficiency limited because of the current time.");
-            this.add("tooltip.voidminers.controller.energy", "能量: %d rf/t");
+            this.add("tooltip.voidminers.controller.energy", "能量: ");
             this.add("tooltip.voidminers.controller.generation", "⚡ GENERATION: ");
             this.add("tooltip.voidminers.controller.halt_reason.dimension_not_ok", "§eThis miner doesn't have any recipes available for this dimension : %s§d)§e.\nCheck JEI for available recipes / dimensions.");
             this.add("tooltip.voidminers.controller.halt_reason.no_bedrock_or_void_view", "Make sure that the miner can see the void / bedrock!\nThe distance does NOT matter, only that the center block can see void / bedrock.");
@@ -860,10 +881,10 @@ public class ModLanguageProvider extends LanguageProvider {
             this.add("tooltip.voidminers.controller.status.structure_incomplete", "STRUCTURE INCOMPLETE");
             this.add("tooltip.voidminers.controller.status.working", "WORKING");
             this.add("tooltip.voidminers.efficiency", "Solar Efficiency: %s%%");
-            this.add("tooltip.voidminers.energy", "能量强化部件: %dx");
-            this.add("tooltip.voidminers.item", "物品数量强化部件: %dx");
+            this.add("tooltip.voidminers.energy", "能量强化部件: %s%%");
+            this.add("tooltip.voidminers.item", "物品数量强化部件: %s%%");
             this.add("tooltip.voidminers.max_storage_upgrades", "Right-click a miner with this upgrade to apply it.\nIncreases the miner's output inventory by +%s slots.\nOnly the highest installed tier is applied\nNon-cumulative.\nConsumed on use.");
-            this.add("tooltip.voidminers.speed", "持续时间强化部件: %dx");
+            this.add("tooltip.voidminers.speed", "持续时间强化部件: %s%%");
             this.add("tooltip.voidminers.structure.weight", "重量: %d");
             this.add("tooltip.voidminers.structure_builder.instructions", "Sneak + right-click on a Controller to automatically build the Multiblock.");
             this.add("tooltip.voidminers.structure_builder.missing_block_in_inventory", "Unable to place blocks because they are not in your inventory.\nMissing Blocks:");
@@ -1058,12 +1079,12 @@ public class ModLanguageProvider extends LanguageProvider {
             this.add("ad_astra.glacio", "Гласио");
             this.add("minecraft.the_nether", "Нижний мир");
             this.add("tooltip.voidminers.controller.consumption", "§c⚡ CONSUMPTION: ");
-            this.add("tooltip.voidminers.controller.duration", "Каждые: %d тиков");
+            this.add("tooltip.voidminers.controller.duration", "Каждые: ");
             this.add("tooltip.voidminers.controller.efficiency", "☀ EFFICIENCY: ");
             this.add("tooltip.voidminers.controller.efficiency_limited_by_rain", "Efficiency limited because of Rain.");
             this.add("tooltip.voidminers.controller.efficiency_limited_by_thunder", "Efficiency limited because of Thunder.");
             this.add("tooltip.voidminers.controller.efficiency_limited_by_time_of_day", "Efficiency limited because of the current time.");
-            this.add("tooltip.voidminers.controller.energy", "Энергия: %d rf/t");
+            this.add("tooltip.voidminers.controller.energy", "Энергия: ");
             this.add("tooltip.voidminers.controller.generation", "⚡ GENERATION: ");
             this.add("tooltip.voidminers.controller.halt_reason.dimension_not_ok", "§eThis miner doesn't have any recipes available for this dimension : %s§d)§e.\nCheck JEI for available recipes / dimensions.");
             this.add("tooltip.voidminers.controller.halt_reason.no_bedrock_or_void_view", "Make sure that the miner can see the void / bedrock!\nThe distance does NOT matter, only that the center block can see void / bedrock.");
@@ -1086,10 +1107,10 @@ public class ModLanguageProvider extends LanguageProvider {
             this.add("tooltip.voidminers.controller.status.structure_incomplete", "STRUCTURE INCOMPLETE");
             this.add("tooltip.voidminers.controller.status.working", "WORKING");
             this.add("tooltip.voidminers.efficiency", "Solar Efficiency: %s%%");
-            this.add("tooltip.voidminers.energy", "Модификатор энергии: %dx");
-            this.add("tooltip.voidminers.item", "Модификатор количества предметов: %dx");
+            this.add("tooltip.voidminers.energy", "Модификатор энергии: %s%%");
+            this.add("tooltip.voidminers.item", "Модификатор количества предметов: %s%%");
             this.add("tooltip.voidminers.max_storage_upgrades", "Right-click a miner with this upgrade to apply it.\nIncreases the miner's output inventory by +%s slots.\nOnly the highest installed tier is applied\nNon-cumulative.\nConsumed on use.");
-            this.add("tooltip.voidminers.speed", "Модификатор скорости: %dx");
+            this.add("tooltip.voidminers.speed", "Модификатор скорости: %s%%");
             this.add("tooltip.voidminers.structure.weight", "Масса: %d");
             this.add("tooltip.voidminers.structure_builder.instructions", "Sneak + right-click on a Controller to automatically build the Multiblock.");
             this.add("tooltip.voidminers.structure_builder.missing_block_in_inventory", "Unable to place blocks because they are not in your inventory.\nMissing Blocks:");

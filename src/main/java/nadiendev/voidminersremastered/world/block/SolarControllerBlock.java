@@ -5,6 +5,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
+import nadiendev.voidminersremastered.config.FeatureConfig;
 import nadiendev.voidminersremastered.config.SolarConfigLoader;
 import nadiendev.voidminersremastered.init.ModItems;
 import nadiendev.voidminersremastered.init.ModItems;
@@ -72,6 +73,11 @@ public class SolarControllerBlock extends ColoredBlock implements EntityBlock {
 
         if (pLevel.isClientSide) {
             return InteractionResult.SUCCESS;
+        }
+
+        if (!FeatureConfig.isEnabled("solar_panel." + name)) {
+            pPlayer.displayClientMessage(Component.translatable("tooltip.voidminers.feature_disabled").withStyle(ChatFormatting.RED), true);
+            return InteractionResult.CONSUME;
         }
 
         if (pPlayer.isCrouching()) {

@@ -5,6 +5,7 @@ import nadiendev.voidminersremastered.config.MinerConfigLoader;
 import nadiendev.voidminersremastered.world.item.FaceConfiguratorItem;
 import nadiendev.voidminersremastered.world.item.MaxStorageUpgradeItem;
 import nadiendev.voidminersremastered.world.item.StructureBuilderItem;
+import nadiendev.voidminersremastered.world.item.StructureDeconstructorItem;
 
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -20,6 +21,9 @@ public class ModItems {
 
     public static final DeferredItem<Item> STRUCTURE_BUILDER = ITEMS.register("structure_builder",
         () -> new StructureBuilderItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<Item> STRUCTURE_DECONSTRUCTOR = ITEMS.register("structure_deconstructor",
+        () -> new StructureDeconstructorItem(new Item.Properties().stacksTo(1)));
 
     public static final DeferredItem<Item> ULTIMATE_STELLAR_CORE = ITEMS.register("ultimate_stellar_core",
             () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));

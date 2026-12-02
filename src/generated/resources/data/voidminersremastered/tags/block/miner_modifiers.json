@@ -27,6 +27,13 @@
     "voidminersremastered:ultimate_energy_modifier",
     "voidminersremastered:ultimate_speed_modifier",
     "voidminersremastered:ultimate_item_modifier",
-    "voidminersremastered:null_modifier"
+    "voidminersremastered:null_modifier",
+    "voidminersremastered:hydro_coolant_vent",
+    "voidminersremastered:frost_coolant_vent",
+    "voidminersremastered:cryo_coolant_vent",
+    "voidminersremastered:stasis_coolant_vent",
+    "voidminersremastered:stone_modifier",
+    "voidminersremastered:botanic_modifier",
+    "voidminersremastered:mob_drops_modifier"
   ]
 }

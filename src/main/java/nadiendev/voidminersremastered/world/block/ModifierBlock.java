@@ -22,6 +22,10 @@ public class ModifierBlock extends ColoredBlock {
         this.type = type;
     }
 
+    public ModifierType getType() {
+        return type;
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
         switch (type) {

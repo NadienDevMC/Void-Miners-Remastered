@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "nanobot_beacon_personal.ultimate"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "voidminersremastered:ultimate_stellar_core"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "L": {
+      "item": "minecraft:lodestone"
+    },
+    "S": {
+      "item": "voidminersremastered:ultimate_nanite_spire"
+    }
+  },
+  "pattern": [
+    " E ",
+    "CSC",
+    " L "
+  ],
+  "result": {
+    "count": 1,
+    "id": "voidminersremastered:ultimate_nanite_tether"
+  }
+}

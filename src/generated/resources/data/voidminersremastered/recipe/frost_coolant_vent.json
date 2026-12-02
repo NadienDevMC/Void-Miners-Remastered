@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "cooling.frost"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:iron_ingot"
+    },
+    "I": {
+      "item": "minecraft:packed_ice"
+    },
+    "V": {
+      "item": "voidminersremastered:hydro_coolant_vent"
+    }
+  },
+  "pattern": [
+    "CIC",
+    "IVI",
+    "CIC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "voidminersremastered:frost_coolant_vent"
+  }
+}

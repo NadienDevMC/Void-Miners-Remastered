@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "umbraline"
+    },
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "void_miner.caerium"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "voidminersremastered:caerium"
+    },
+    "M": {
+      "item": "voidminersremastered:azurine_item_modifier"
+    },
+    "U": {
+      "item": "voidminersremastered:umbraline_shard"
+    }
+  },
+  "pattern": [
+    "CUC",
+    "UMU",
+    "CUC"
+  ],
+  "result": {
+    "count": 2,
+    "id": "voidminersremastered:caerium_item_modifier"
+  }
+}

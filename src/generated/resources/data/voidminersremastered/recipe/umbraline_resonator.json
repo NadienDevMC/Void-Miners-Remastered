@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "catalysts.umbraline_resonator"
+    },
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "umbraline"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "voidminersremastered:amethystine"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "U": {
+      "item": "voidminersremastered:umbraline_shard"
+    }
+  },
+  "pattern": [
+    "UUU",
+    "UDU",
+    "URU"
+  ],
+  "result": {
+    "count": 4,
+    "id": "voidminersremastered:umbraline_resonator"
+  }
+}

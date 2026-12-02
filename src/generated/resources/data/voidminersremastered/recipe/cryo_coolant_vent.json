@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "cooling.cryo"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:diamond"
+    },
+    "I": {
+      "item": "minecraft:blue_ice"
+    },
+    "V": {
+      "item": "voidminersremastered:frost_coolant_vent"
+    }
+  },
+  "pattern": [
+    "CIC",
+    "IVI",
+    "CIC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "voidminersremastered:cryo_coolant_vent"
+  }
+}

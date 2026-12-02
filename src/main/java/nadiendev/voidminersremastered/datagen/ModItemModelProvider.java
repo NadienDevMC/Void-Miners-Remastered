@@ -21,6 +21,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(ModItems.STRUCTURE_BUILDER);
         simpleItem(ModItems.ULTIMATE_STELLAR_CORE);
         simpleItem(ModItems.FACE_CONFIGURATOR);
+        simpleItemWithTexture(ModItems.STRUCTURE_DECONSTRUCTOR, "structure_unbuilder");
 
         simpleItem(ModItems.STORAGE_UPGRADE_MK1);
         simpleItem(ModItems.STORAGE_UPGRADE_MK2);

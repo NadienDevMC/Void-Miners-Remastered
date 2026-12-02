@@ -1,10 +1,12 @@
 package nadiendev.voidminersremastered.world.block;
 
+import nadiendev.voidminersremastered.config.FeatureConfig;
+import nadiendev.voidminersremastered.expansion.mining.MinerKind;
+import nadiendev.voidminersremastered.expansion.mining.MiningHooks;
 import net.minecraft.ChatFormatting;
 import net.minecraft.world.item.TooltipFlag;
 import nadiendev.voidminersremastered.config.MinerConfigLoader;
 import nadiendev.voidminersremastered.init.ModDataComponents;
-import nadiendev.voidminersremastered.init.ModItems;
 import nadiendev.voidminersremastered.init.ModItems;
 import nadiendev.voidminersremastered.util.ColorUtil;
 import nadiendev.voidminersremastered.world.block.entity.MinerControllerBE;
@@ -33,13 +35,33 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class MinerControllerBlock extends ColoredBlock implements EntityBlock {
-    final ResourceLocation structure;
-    final String name;
+    protected final ResourceLocation structure;
+    protected final String name;
 
     public MinerControllerBlock(Properties pProperties, ResourceLocation structure, String name, ColorUtil color) {
         super(pProperties, color);
         this.structure = structure;
         this.name = name;
+    }
+
+    /** Miner family of this controller (the original Void Miner is ORE). */
+    public MinerKind kind() {
+        return MinerKind.ORE;
+    }
+
+    /** Tier name (crystal set name). */
+    public String tierName() {
+        return name;
+    }
+
+    /** On/off switch of this controller in voidminers-features.json5. */
+    public String featureKey() {
+        return kind().featureKey(name);
+    }
+
+    /** Energy / duration / consumption of this controller. */
+    public MinerConfigLoader.ControllerConfig controllerConfig() {
+        return MinerConfigLoader.getInstance().getControllerConfig(name);
     }
 
     @Override
@@ -62,10 +84,15 @@ public class MinerControllerBlock extends ColoredBlock implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, BlockHitResult pHitResult) {
-        MinerControllerBE blockEntity = (MinerControllerBE) pLevel.getBlockEntity(pPos);
+        MinerControllerBE blockEntity = pLevel.getBlockEntity(pPos) instanceof MinerControllerBE be ? be : null;
 
         if (pLevel.isClientSide) {
             return InteractionResult.SUCCESS;
+        }
+
+        if (!FeatureConfig.isEnabled(featureKey())) {
+            pPlayer.displayClientMessage(Component.translatable("tooltip.voidminers.feature_disabled").withStyle(ChatFormatting.RED), true);
+            return InteractionResult.CONSUME;
         }
 
         if (pPlayer.isCrouching()) {
@@ -92,10 +119,21 @@ public class MinerControllerBlock extends ColoredBlock implements EntityBlock {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack pStack, BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHitResult) {
-        MinerControllerBE blockEntity = (MinerControllerBE) pLevel.getBlockEntity(pPos);
+        MinerControllerBE blockEntity = pLevel.getBlockEntity(pPos) instanceof MinerControllerBE be ? be : null;
+
+        // Yield Oracle and Void Resonators (mining expansion).
+        ItemInteractionResult expansion = MiningHooks.useItemOnMiner(pStack, pLevel, pPlayer, pHand, blockEntity, featureKey());
+        if (expansion != null) {
+            return expansion;
+        }
 
         if (pLevel.isClientSide) {
             return ItemInteractionResult.sidedSuccess(pLevel.isClientSide());
+        }
+
+        if (!FeatureConfig.isEnabled(featureKey())) {
+            pPlayer.displayClientMessage(Component.translatable("tooltip.voidminers.feature_disabled").withStyle(ChatFormatting.RED), true);
+            return ItemInteractionResult.CONSUME;
         }
 
         if (pStack.is(ModItems.FACE_CONFIGURATOR.get()) && blockEntity != null) {
@@ -107,8 +145,7 @@ public class MinerControllerBlock extends ColoredBlock implements EntityBlock {
             return ItemInteractionResult.CONSUME;
         }
 
-        if (pStack.getItem().components().get(ModDataComponents.MAX_STORAGE_UPGRADE_SLOTS.get()) != null) {
-            assert blockEntity != null;
+        if (pStack.getItem().components().get(ModDataComponents.MAX_STORAGE_UPGRADE_SLOTS.get()) != null && blockEntity != null) {
             handleUpgrade(blockEntity, pPlayer, pStack, pHand, pLevel, pState, pPos);
             return ItemInteractionResult.CONSUME;
         }
@@ -168,9 +205,9 @@ public class MinerControllerBlock extends ColoredBlock implements EntityBlock {
     public void setPlacedBy(Level pLevel, BlockPos pPos, BlockState pState, @Nullable LivingEntity pPlacer, ItemStack pStack) {
         super.setPlacedBy(pLevel, pPos, pState, pPlacer, pStack);
 
-        MinerControllerBE controller = ((MinerControllerBE) pLevel.getBlockEntity(pPos));
+        MinerControllerBE controller = pLevel.getBlockEntity(pPos) instanceof MinerControllerBE be ? be : null;
         if (controller == null) {
-            controller = ((MinerControllerBE) this.newBlockEntity(pPos, pState));
+            controller = this.newBlockEntity(pPos, pState) instanceof MinerControllerBE be ? be : null;
         }
 
         if (controller != null) {
@@ -194,7 +231,7 @@ public class MinerControllerBlock extends ColoredBlock implements EntityBlock {
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        MinerConfigLoader.ControllerConfig config = MinerConfigLoader.getInstance().getControllerConfig(name);
+        MinerConfigLoader.ControllerConfig config = controllerConfig();
 
         tooltipComponents.add(Component.literal(String.format("Energy Per Tick: %s", formatEnergy(config.energyConsumptionPerTick()))).withStyle(ChatFormatting.YELLOW));
         tooltipComponents.add(Component.literal(String.format("Duration: %s tick", config.duration())).withStyle(ChatFormatting.GREEN));
@@ -203,12 +240,12 @@ public class MinerControllerBlock extends ColoredBlock implements EntityBlock {
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
     }
 
-    private static String formatEnergy(int value) {
+    public static String formatEnergy(long value) {
         if (value < 1000) {
             return value + " FE";
         }
 
-        String[] units = {"FE", "KFE", "MFE", "GFE"};
+        String[] units = {"FE", "KFE", "MFE", "GFE", "TFE"};
         double scaled = value;
         int unitIndex = 0;
 

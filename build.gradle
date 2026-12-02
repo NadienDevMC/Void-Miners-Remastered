@@ -89,9 +89,22 @@ repositories {
     maven {
         url 'https://jitpack.io'
     }
+
+    // Fractal (creative tab sub-categories)
+    maven {
+        name = 'isImmenselyGay'
+        url = 'https://maven.is-immensely.gay/releases'
+        content {
+            includeGroup 'de.dafuqs'
+        }
+    }
 }
 
 dependencies {
+    // fractal (creative tab sub-categories), embedded in the mod jar with jar-in-jar
+    implementation "de.dafuqs:Fractal:${fractal_version}"
+    jarJar "de.dafuqs:Fractal:[${fractal_version}]"
+
     compileOnly("dev.latvian.mods:rhino:$rhino_version")
     implementation ("dev.latvian.mods:kubejs-neoforge:${kubejs_version}")
 

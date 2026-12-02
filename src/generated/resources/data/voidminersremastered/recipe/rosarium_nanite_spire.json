@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "nanobot_beacon_area.rosarium"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "voidminersremastered:rosarium"
+    },
+    "F": {
+      "item": "voidminersremastered:rosarium_frame"
+    },
+    "K": {
+      "item": "voidminersremastered:rosarium_block"
+    },
+    "P": {
+      "item": "voidminersremastered:amethystine_nanite_spire"
+    }
+  },
+  "pattern": [
+    "CKC",
+    "FPF",
+    "CKC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "voidminersremastered:rosarium_nanite_spire"
+  }
+}

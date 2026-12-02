@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "resourceful_laser.modifier.mob"
+    }
+  ],
+  "type": "voidminersremastered:miner",
+  "dimension": "minecraft:overworld",
+  "kind": "mob",
+  "minTier": 4,
+  "output": {
+    "stack": {
+      "count": 1,
+      "id": "minecraft:name_tag"
+    },
+    "weight": 1.0
+  }
+}
