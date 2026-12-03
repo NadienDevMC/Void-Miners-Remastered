@@ -1,5 +1,19 @@
 # ⚡ Void Miners Remastered — Changelog
 
+## 🚀 [4.0.1-1.21.1] 02/12/2026 22:19
+
+### Additions
+-
+
+### Fixes
+- The Tempest Collector's Structure Builder, guide and missing-block list now place the tower behind the controller, following its facing.
+
+### Changes
+- The release announcement is now also posted to Discord.
+
+### Lineas de codigo cambiadas
++57 −20
+
 ## 🚀 [4.0.0-1.21.1] 01/12/2026 22:41
 
 ### Additions
@@ -15,7 +29,6 @@
 - **Creative tab sub-categories** (Fractal, embedded): General, Solar Panels, Solar Upgrades, Miners, Miner Upgrades, Lasers, Generators, Storage, Nanobots and Cooling.
 
 ### Fixes
-- The Tempest Collector's Structure Builder, guide and missing-block list now place the tower behind the controller, following its facing.
 - Translated tooltips no longer show raw %s and %d placeholders.
 - Fixed flickering stripes on layered frames and modifiers.
 - Frames of different tiers now connect to each other, so two structures next to each other join seamlessly.
