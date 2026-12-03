@@ -15,6 +15,7 @@
 - **Creative tab sub-categories** (Fractal, embedded): General, Solar Panels, Solar Upgrades, Miners, Miner Upgrades, Lasers, Generators, Storage, Nanobots and Cooling.
 
 ### Fixes
+- The Tempest Collector's Structure Builder, guide and missing-block list now place the tower behind the controller, following its facing.
 - Translated tooltips no longer show raw %s and %d placeholders.
 - Fixed flickering stripes on layered frames and modifiers.
 - Frames of different tiers now connect to each other, so two structures next to each other join seamlessly.
