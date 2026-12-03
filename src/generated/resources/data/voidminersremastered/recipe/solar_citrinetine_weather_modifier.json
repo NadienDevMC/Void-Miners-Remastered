@@ -6,7 +6,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "C": "voidminersremastered:solar_citrinetine",
     "M": "voidminersremastered:solar_aurantium_weather_modifier",

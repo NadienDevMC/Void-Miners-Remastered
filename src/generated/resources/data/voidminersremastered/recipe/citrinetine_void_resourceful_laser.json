@@ -10,7 +10,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "B": "voidminersremastered:citrinetine_block",
     "C": "voidminersremastered:citrinetine_miner",

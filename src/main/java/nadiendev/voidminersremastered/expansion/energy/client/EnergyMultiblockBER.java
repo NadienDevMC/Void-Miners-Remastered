@@ -112,7 +112,7 @@ public class EnergyMultiblockBER implements BlockEntityRenderer<EnergyMultiblock
 
     @Override
     public boolean shouldRender(EnergyMultiblockBE machine, Vec3 cameraPos) {
-        return machine.getBlockPos().getCenter().distanceTo(cameraPos) <= 96;
+        return Vec3.atCenterOf(machine.getBlockPos()).distanceTo(cameraPos) <= 96;
     }
 
     private record Ghost(BlockPos offset, BlockModelRenderState model) {}

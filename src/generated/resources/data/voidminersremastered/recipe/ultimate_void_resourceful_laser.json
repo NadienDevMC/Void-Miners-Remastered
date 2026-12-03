@@ -10,7 +10,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "B": "voidminersremastered:ultimate_block",
     "C": "voidminersremastered:ultimate_miner",

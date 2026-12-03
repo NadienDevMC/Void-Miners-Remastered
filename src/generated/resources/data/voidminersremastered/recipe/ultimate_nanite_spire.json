@@ -6,7 +6,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "C": "voidminersremastered:ultimate_stellar_core",
     "F": "voidminersremastered:ultimate_frame",

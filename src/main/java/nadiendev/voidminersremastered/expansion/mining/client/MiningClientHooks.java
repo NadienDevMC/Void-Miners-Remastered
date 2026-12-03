@@ -10,6 +10,6 @@ public final class MiningClientHooks {
     private MiningClientHooks() {}
 
     public static void openYieldOracle(MinerKind kind, int tier, ResourceKey<Level> dimension) {
-        Minecraft.getInstance().setScreen(new YieldOracleScreen(kind, tier, dimension));
+        Minecraft.getInstance().gui.setScreen(new YieldOracleScreen(kind, tier, dimension));
     }
 }

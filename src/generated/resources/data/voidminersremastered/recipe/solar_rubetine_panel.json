@@ -6,7 +6,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "B": "voidminersremastered:solar_rubetine_block",
     "C": "minecraft:redstone_block",

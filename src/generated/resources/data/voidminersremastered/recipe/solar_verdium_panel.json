@@ -6,7 +6,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "B": "voidminersremastered:solar_verdium_block",
     "C": "voidminersremastered:solar_citrinetine_panel",

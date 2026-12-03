@@ -1,6 +1,6 @@
 # KubeJS Integration - Void Miners Remastered
 
-**For Minecraft 26.1.2 / NeoForge.** Requires KubeJS `26.1.2-8.0.4` or newer (which itself needs
+**For Minecraft 26.2 / NeoForge.** Requires a KubeJS build for 26.2 (none was published yet when this port was made; the API was compiled against `26.1.2-8.0.8`, which itself needs
 NeoForge `26.1.2.84`+).
 
 > **Namespace notice:** recipes live under **`voidminersremastered`**, not `voidminers`.
@@ -287,21 +287,3 @@ StartupEvents.registry("item", event => {
 | A recipe exists but never drops | Wrong dimension id, or weight far too low next to the others |
 | `Item id not set` on startup | A custom item built without `setId(...)` — see above |
 | Nothing changes after editing a script | Run `/reload`; check the KubeJS log for parse errors |
-
----
-
-## New Additions (4.0.0)
-
-### Miner recipe `kind`
-`voidminersremastered:miner` recipes accept an optional `kind` (default `"ore"`): `"ore"` (Void Miner), `"resource"` (Stone Modifier), `"botanic"` (Botanic Modifier) or `"mob"` (Mob Drops Modifier). The Void Resourceful Laser mines the union of the kinds of the modifiers installed in its structure.
-
-```javascript
-event.recipes.voidminersremastered.miner('minecraft:sand', 'minecraft:overworld', 1)
-    .kind('resource')
-    .weight(10.0);
-```
-
-### Switching content on and off
-`config/voidminers-features.json5` has one switch per machine, tier and item (`"void_miner.rubetine": false`, `"solar_panel": false`, `"cooling": true`, ...). A disabled feature stays registered (worlds never lose blocks) but is hidden from the creative tab and JEI, loses its recipes and stops working. Maintenance and cooling (`"cooling"`) are off by default.
-
-Each module also has its own config file: `voidminers-energy.json5`, `voidminers-nanobots.json5`, `voidminers-mining.json5`, `voidminers-tools.json5`.

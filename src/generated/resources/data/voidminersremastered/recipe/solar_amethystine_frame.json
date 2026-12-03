@@ -6,7 +6,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "F": "voidminersremastered:solar_caerium_frame",
     "G": "minecraft:gold_ingot",

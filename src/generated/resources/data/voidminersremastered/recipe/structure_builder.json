@@ -6,7 +6,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "P": "voidminersremastered:structure_panel",
     "S": "minecraft:stick"

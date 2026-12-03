@@ -259,7 +259,7 @@ public class MinerControllerBER implements BlockEntityRenderer<MinerControllerBE
 
     @Override
     public boolean shouldRender(MinerControllerBE pBlockEntity, Vec3 pCameraPos) {
-        return pBlockEntity.getBlockPos().getCenter().distanceTo(pCameraPos) <= 100;
+        return Vec3.atCenterOf(pBlockEntity.getBlockPos()).distanceTo(pCameraPos) <= 100;
     }
 
     /**

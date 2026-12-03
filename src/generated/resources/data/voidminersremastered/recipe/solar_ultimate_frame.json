@@ -6,7 +6,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "B": "minecraft:nether_star",
     "F": "voidminersremastered:solar_rosarium_frame",

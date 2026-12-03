@@ -6,7 +6,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "B": "voidminersremastered:ultimate_block",
     "C": "minecraft:nether_star",

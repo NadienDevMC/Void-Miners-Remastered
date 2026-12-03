@@ -24,9 +24,13 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
         super(output, lookupProvider, VoidMinersRemastered.MODID);
     }
 
+    private ElementTagAppender<Block> blocks(TagKey<Block> tag) {
+        return new ElementTagAppender<>(this.tag(tag), Block::builtInRegistryHolder);
+    }
+
     @Override
     protected void addTags(HolderLookup.@NotNull Provider pProvider) {
-        this.tag(BlockTags.NEEDS_STONE_TOOL)
+        this.blocks(BlockTags.NEEDS_STONE_TOOL)
                 .add(
                         ModBlocks.FRAME_BASE.get(),
                         ModBlocks.STRUCTURE_PANEL.get(),
@@ -34,7 +38,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
                         ModBlocks.NULL_MOD.get()
                 );
 
-        this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
+        this.blocks(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(
                         ModBlocks.FRAME_BASE.get(),
                         ModBlocks.STRUCTURE_PANEL.get(),
@@ -44,7 +48,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
 
         List<CrystalSet> allCrystalSets = CrystalSet.sets();
         for (CrystalSet set : allCrystalSets) {
-            this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            this.blocks(BlockTags.MINEABLE_WITH_PICKAXE)
                     .add(
                             set.CONTROLLER.get(),
                             set.CRYSTAL_BLOCK.get(),
@@ -54,7 +58,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
                             set.ITEM_MOD.get()
                     );
 
-            this.tag(BlockTags.NEEDS_STONE_TOOL)
+            this.blocks(BlockTags.NEEDS_STONE_TOOL)
                     .add(
                             set.CONTROLLER.get(),
                             set.CRYSTAL_BLOCK.get(),
@@ -65,10 +69,10 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
                     );
 
             if (set.CRYSTAL != null) {
-                this.tag(common("storage_blocks/" + set.name + "_block")).add(set.CRYSTAL_BLOCK.get());
+                this.blocks(common("storage_blocks/" + set.name + "_block")).add(set.CRYSTAL_BLOCK.get());
             }
 
-            this.tag(MINER_MODIFIERS)
+            this.blocks(MINER_MODIFIERS)
                     .add(
                             set.ENERGY_MOD.get(),
                             set.SPEED_MOD.get(),
@@ -78,7 +82,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
 
         List<SolarSet> allSolarSets = SolarSet.sets();
         for (SolarSet set : allSolarSets) {
-            this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            this.blocks(BlockTags.MINEABLE_WITH_PICKAXE)
                     .add(
                             set.CONTROLLER.get(),
                             set.CRYSTAL_BLOCK.get(),
@@ -87,7 +91,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
                             set.WEATHER_MOD.get()
                     );
 
-            this.tag(BlockTags.NEEDS_STONE_TOOL)
+            this.blocks(BlockTags.NEEDS_STONE_TOOL)
                     .add(
                             set.CONTROLLER.get(),
                             set.CRYSTAL_BLOCK.get(),
@@ -97,21 +101,21 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
                     );
 
             if (set.CRYSTAL != null) {
-                this.tag(common("storage_blocks/solar_" + set.name + "_block")).add(set.CRYSTAL_BLOCK.get());
+                this.blocks(common("storage_blocks/solar_" + set.name + "_block")).add(set.CRYSTAL_BLOCK.get());
             }
 
-            this.tag(SOLAR_MODIFIERS)
+            this.blocks(SOLAR_MODIFIERS)
                     .add(
                             set.EFFICIENCY_MOD.get(),
                             set.WEATHER_MOD.get()
                     );
         }
 
-        this.tag(MINER_MODIFIERS).add(ModBlocks.NULL_MOD.get());
+        this.blocks(MINER_MODIFIERS).add(ModBlocks.NULL_MOD.get());
 
-        this.tag(SOLAR_MODIFIERS).add(ModBlocks.NULL_MOD.get());
+        this.blocks(SOLAR_MODIFIERS).add(ModBlocks.NULL_MOD.get());
 
-        ExpansionModules.forEach(module -> module.addBlockTags((tag, block) -> this.tag(tag).add(block)));
+        ExpansionModules.forEach(module -> module.addBlockTags((tag, block) -> this.blocks(tag).add(block)));
     }
 
     public static final TagKey<Block> MINER_MODIFIERS = create("miner_modifiers");

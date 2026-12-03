@@ -6,7 +6,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "I": "minecraft:iron_ingot",
     "N": "voidminersremastered:null_modifier",

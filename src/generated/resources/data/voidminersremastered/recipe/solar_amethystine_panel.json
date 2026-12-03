@@ -6,7 +6,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "B": "voidminersremastered:solar_amethystine_block",
     "C": "voidminersremastered:solar_caerium_panel",

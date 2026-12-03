@@ -20,21 +20,25 @@ public class ModItemTagGenerator extends ItemTagsProvider {
         super(output, lookupProvider, VoidMinersRemastered.MODID);
     }
 
+    private ElementTagAppender<Item> items(TagKey<Item> tag) {
+        return new ElementTagAppender<>(this.tag(tag), Item::builtInRegistryHolder);
+    }
+
     @Override
     protected void addTags(HolderLookup.@NotNull Provider pProvider) {
         for (CrystalSet set : CrystalSet.sets()) {
             if (set.CRYSTAL != null) {
-                this.tag(common("gems/" + set.name)).add(set.CRYSTAL.get());
+                this.items(common("gems/" + set.name)).add(set.CRYSTAL.get());
             }
         }
 
         for (SolarSet set : SolarSet.sets()) {
             if (set.CRYSTAL != null) {
-                this.tag(common("gems/solar_" + set.name)).add(set.CRYSTAL.get());
+                this.items(common("gems/solar_" + set.name)).add(set.CRYSTAL.get());
             }
         }
 
-        ExpansionModules.forEach(module -> module.addItemTags((tag, item) -> this.tag(tag).add(item)));
+        ExpansionModules.forEach(module -> module.addItemTags((tag, item) -> this.items(tag).add(item)));
     }
 
     private static TagKey<Item> common(String path) {

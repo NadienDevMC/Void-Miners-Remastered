@@ -10,7 +10,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "C": "voidminersremastered:citrinetine",
     "M": "voidminersremastered:aurantium_energy_modifier",

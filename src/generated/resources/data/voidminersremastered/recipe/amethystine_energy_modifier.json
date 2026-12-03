@@ -6,7 +6,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "C": "voidminersremastered:amethystine",
     "M": "voidminersremastered:caerium_energy_modifier",

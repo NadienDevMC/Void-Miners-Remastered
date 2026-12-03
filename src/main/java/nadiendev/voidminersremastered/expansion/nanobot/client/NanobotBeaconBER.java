@@ -177,7 +177,7 @@ public class NanobotBeaconBER implements BlockEntityRenderer<NanobotBeaconBE, Na
 
     @Override
     public boolean shouldRender(NanobotBeaconBE beacon, Vec3 cameraPos) {
-        return beacon.getBlockPos().getCenter().distanceTo(cameraPos) <= 128;
+        return Vec3.atCenterOf(beacon.getBlockPos()).distanceTo(cameraPos) <= 128;
     }
 
     @Override

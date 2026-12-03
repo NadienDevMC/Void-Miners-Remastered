@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "G": "voidminersremastered:structure_panel",
     "I": "minecraft:iron_ingot",

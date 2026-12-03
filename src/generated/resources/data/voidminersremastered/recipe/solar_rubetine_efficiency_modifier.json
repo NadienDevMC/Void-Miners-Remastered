@@ -6,7 +6,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "C": "voidminersremastered:solar_rubetine",
     "M": "voidminersremastered:null_modifier",

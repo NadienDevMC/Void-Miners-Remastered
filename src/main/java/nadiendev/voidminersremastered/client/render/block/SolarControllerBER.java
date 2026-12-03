@@ -241,7 +241,7 @@ public class SolarControllerBER implements BlockEntityRenderer<SolarControllerBE
 
     @Override
     public boolean shouldRender(SolarControllerBE pBlockEntity, Vec3 pCameraPos) {
-        return pBlockEntity.getBlockPos().getCenter().distanceTo(pCameraPos) <= 100;
+        return Vec3.atCenterOf(pBlockEntity.getBlockPos()).distanceTo(pCameraPos) <= 100;
     }
 
     @Override

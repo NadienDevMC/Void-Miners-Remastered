@@ -3,7 +3,7 @@ name: Build and Release
 on:
   push:
     branches:
-      - "Neo/26.1.2"
+      - "Neo/26.2"
     # paths:
     #   - "src/**/*.java"
 jobs:
@@ -57,6 +57,23 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # Posts the new release to Discord. Only for [curseforge] commits (one message per published version) and when the
+      # organization has the DISCORD_WEBHOOK secret (Settings > Secrets and variables > Actions).
+      - name: Notify Discord
+        if: ${{ contains(github.event.head_commit.message, '[curseforge') }}
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          MOD_VERSION: ${{ steps.gradle_props.outputs.mod_version }}
+          RELEASE_TAG: v${{ steps.gradle_props.outputs.release_version }}
+          MC: "26.2"
+        run: |
+          if [ -z "$DISCORD_WEBHOOK" ]; then echo "No DISCORD_WEBHOOK secret, skipping"; exit 0; fi
+          url="https://github.com/${{ github.repository }}/releases/tag/$RELEASE_TAG"
+          payload=$(jq -nc --arg title "Void Miners Remastered $MC-$MOD_VERSION" --arg url "$url" \
+            --arg desc "New release for Minecraft $MC: version $MOD_VERSION." \
+            '{embeds: [{title: $title, url: $url, description: $desc, color: 5814783}]}')
+          curl -sS --fail-with-body -H "Content-Type: application/json" -d "$payload" "$DISCORD_WEBHOOK"
+
       # Publishes the jar to CurseForge only when the pushed commit message contains [curseforge], optionally with a
       # release type: [curseforge], [curseforge beta] or [curseforge alpha]. Needs the CURSEFORGE_TOKEN secret and the
       # CURSEFORGE_PROJECT_ID variable of the repository.
@@ -71,7 +88,7 @@ jobs:
           set -euo pipefail
           : "${CURSEFORGE_TOKEN:?Add the CURSEFORGE_TOKEN secret to the repository}"
           : "${CURSEFORGE_PROJECT_ID:?Add the CURSEFORGE_PROJECT_ID variable to the repository}"
-          MC="26.1.2"
+          MC="26.2"
           JAVA="Java 25"
 
           RELEASE_TYPE=release

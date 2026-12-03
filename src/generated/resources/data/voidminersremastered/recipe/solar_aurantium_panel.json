@@ -6,7 +6,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "B": "voidminersremastered:solar_aurantium_block",
     "C": "voidminersremastered:solar_rubetine_panel",

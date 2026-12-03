@@ -2,7 +2,7 @@ plugins {
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.143'
+    id 'net.neoforged.moddev' version '2.0.149'
 }
 
 version = mcversion + "-" + mod_version + "-" + tag_lanzador
@@ -12,7 +12,7 @@ base {
     archivesName = mod_name
 }
 
-// Mojang ships Java 25 to end users in 26.1.2, so mods target Java 25.
+// Mojang ships Java 25 to end users in 26.x, so mods target Java 25.
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(25)
@@ -122,11 +122,9 @@ repositories {
 }
 
 dependencies {
-    // KubeJS
-    compileOnly"dev.latvian.mods:rhino:$rhino_version"
+    // KubeJS (compile only: no KubeJS build for 26.2 exists yet, so it is not put on the dev runtime)
+    compileOnly "dev.latvian.mods:rhino:${rhino_version}"
     compileOnly "dev.latvian.mods:kubejs-neoforge:${kubejs_version}"
-    implementation "dev.latvian.mods:rhino:$rhino_version"
-    implementation "dev.latvian.mods:kubejs-neoforge:${kubejs_version}"
 
 
     // JEI 
@@ -138,8 +136,8 @@ dependencies {
     implementation "curse.maven:jade-324717:${jade_version_id}"
 
     // Fractal (creative tab sub-categories), embedded in the mod jar with jar-in-jar
-    implementation "de.dafuqs:fractal-neoforge:${fractal_version}"
-    jarJar "de.dafuqs:fractal-neoforge:[${fractal_version}]"
+    implementation "de.dafuqs:Fractal:${fractal_version}"
+    jarJar "de.dafuqs:Fractal:[${fractal_version}]"
 }
 
 tasks.withType(ProcessResources).configureEach {

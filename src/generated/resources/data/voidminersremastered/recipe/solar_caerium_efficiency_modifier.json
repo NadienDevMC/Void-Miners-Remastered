@@ -6,7 +6,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "C": "voidminersremastered:solar_caerium",
     "M": "voidminersremastered:solar_azurine_efficiency_modifier",

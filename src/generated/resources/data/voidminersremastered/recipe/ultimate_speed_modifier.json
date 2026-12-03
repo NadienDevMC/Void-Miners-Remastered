@@ -6,7 +6,6 @@
     }
   ],
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "C": "voidminersremastered:ultimate_block",
     "M": "voidminersremastered:rosarium_speed_modifier",

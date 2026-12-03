@@ -114,8 +114,8 @@ public class EnergyRecipeProvider extends RecipeProvider {
                 .pattern(" L ")
                 .pattern("CDC")
                 .pattern(" F ")
-                .define('L', Items.LIGHTNING_ROD)
-                .define('C', Blocks.COPPER_BLOCK)
+                .define('L', Items.LIGHTNING_ROD.weathering().unaffected())
+                .define('C', Blocks.COPPER_BLOCK.weathering().unaffected())
                 .define('D', Items.DIAMOND)
                 .define('F', ModBlocks.FRAME_BASE.get())
                 .unlockedBy("has_item", has(ModBlocks.FRAME_BASE.get()))
@@ -182,7 +182,7 @@ public class EnergyRecipeProvider extends RecipeProvider {
 
     private static ItemLike kindIngredient(MachineKind kind) {
         return switch (kind) {
-            case TEMPEST_COLLECTOR -> Items.LIGHTNING_ROD;
+            case TEMPEST_COLLECTOR -> Items.LIGHTNING_ROD.weathering().unaffected();
             case VOID_RESERVOIR -> Blocks.REDSTONE_BLOCK;
         };
     }

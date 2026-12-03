@@ -2,6 +2,7 @@ package nadiendev.voidminersremastered.expansion.energy.block.entity;
 
 import nadiendev.voidminersremastered.config.FeatureConfig;
 import nadiendev.voidminersremastered.expansion.energy.EnergyConfig;
+import nadiendev.voidminersremastered.expansion.energy.block.EnergyControllerBlock;
 import nadiendev.voidminersremastered.expansion.energy.block.TempestModifierBlock;
 import nadiendev.voidminersremastered.expansion.energy.common.EnergyUtil;
 import nadiendev.voidminersremastered.expansion.energy.event.TempestStrikes;
@@ -12,12 +13,14 @@ import nadiendev.voidminersremastered.expansion.energy.registry.EnergyBlocks;
 import org.jetbrains.annotations.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.pattern.BlockInWorld;
 import net.minecraft.world.phys.Vec3;
@@ -39,6 +42,23 @@ public class TempestCollectorBE extends EnergyGeneratorBE {
 
     public TempestCollectorBE(BlockPos pos, BlockState state) {
         super(EnergyBlockEntities.TEMPEST_COLLECTOR.get(), pos, state);
+    }
+
+    /** The unrotated tower pattern has its controller facing north (the tower extends south, behind it). */
+    private static final Direction BASE_FACING = Direction.NORTH;
+
+    /**
+     * The Structure Builder, the ghost guide and the missing-blocks list place the tower BEHIND the controller, following
+     * its facing. Matching still accepts the tower in any of the four rotations, so towers built earlier keep working.
+     */
+    @Override
+    public Rotation structureRotation() {
+        BlockState state = getBlockState();
+        Direction facing = state.hasProperty(EnergyControllerBlock.FACING) ? state.getValue(EnergyControllerBlock.FACING) : BASE_FACING;
+        for (Rotation rotation : Rotation.values()) {
+            if (rotation.rotate(BASE_FACING) == facing) return rotation;
+        }
+        return Rotation.NONE;
     }
 
     @Override
@@ -118,7 +138,7 @@ public class TempestCollectorBE extends EnergyGeneratorBE {
         if (level.isThundering() && !energy.isFull()) {
             BlockPos tip = tipPos();
             if (level.getRandom().nextDouble() < config().strikeChancePerTick && level.canSeeSky(tip.above())) {
-                LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
+                LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
                 if (bolt != null) {
                     bolt.snapTo(Vec3.atBottomCenterOf(tip.above()));
                     bolt.setVisualOnly(EnergyConfig.get().tempestCapturedBoltsVisualOnly);
