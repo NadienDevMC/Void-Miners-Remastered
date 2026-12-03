@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "resourceful_laser.modifier.stone"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:cobblestone",
+    "O": "minecraft:obsidian",
+    "P": "minecraft:iron_pickaxe"
+  },
+  "pattern": [
+    "CPC",
+    "POP",
+    "CPC"
+  ],
+  "result": {
+    "id": "voidminersremastered:stone_modifier"
+  }
+}

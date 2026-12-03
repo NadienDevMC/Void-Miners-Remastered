@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "voidminersremastered:block/aurantium_tempest_collector",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "voidminersremastered:block/aurantium_tempest_collector"
+    },
+    "facing=south": {
+      "model": "voidminersremastered:block/aurantium_tempest_collector",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "voidminersremastered:block/aurantium_tempest_collector",
+      "y": 270
+    }
+  }
+}

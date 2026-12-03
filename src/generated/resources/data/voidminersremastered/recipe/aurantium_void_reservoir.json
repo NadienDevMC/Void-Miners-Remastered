@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "void_reservoir.aurantium"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "voidminersremastered:aurantium_block",
+    "C": "voidminersremastered:aurantium",
+    "O": "minecraft:obsidian",
+    "P": "voidminersremastered:rubetine_void_reservoir",
+    "X": "minecraft:redstone_block"
+  },
+  "pattern": [
+    "CXC",
+    "XPX",
+    "BOB"
+  ],
+  "result": {
+    "id": "voidminersremastered:aurantium_void_reservoir"
+  }
+}

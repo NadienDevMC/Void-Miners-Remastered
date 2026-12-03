@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "nanobot_beacon_area.rubetine"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:beacon",
+    "C": "voidminersremastered:rubetine",
+    "F": "voidminersremastered:rubetine_frame",
+    "N": "voidminersremastered:null_modifier"
+  },
+  "pattern": [
+    "CNC",
+    "FBF",
+    "CNC"
+  ],
+  "result": {
+    "id": "voidminersremastered:rubetine_nanite_spire"
+  }
+}

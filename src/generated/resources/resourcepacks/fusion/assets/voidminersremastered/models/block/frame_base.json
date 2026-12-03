@@ -3,7 +3,85 @@
   "parent": "minecraft:block/block",
   "connections": {
     "layer0": {
-      "type": "fusion:is_same_block"
+      "type": "fusion:or",
+      "predicates": [
+        {
+          "type": "fusion:match_block",
+          "block": "voidminersremastered:frame_base"
+        },
+        {
+          "type": "fusion:match_block",
+          "block": "voidminersremastered:rubetine_frame"
+        },
+        {
+          "type": "fusion:match_block",
+          "block": "voidminersremastered:solar_rubetine_frame"
+        },
+        {
+          "type": "fusion:match_block",
+          "block": "voidminersremastered:aurantium_frame"
+        },
+        {
+          "type": "fusion:match_block",
+          "block": "voidminersremastered:solar_aurantium_frame"
+        },
+        {
+          "type": "fusion:match_block",
+          "block": "voidminersremastered:citrinetine_frame"
+        },
+        {
+          "type": "fusion:match_block",
+          "block": "voidminersremastered:solar_citrinetine_frame"
+        },
+        {
+          "type": "fusion:match_block",
+          "block": "voidminersremastered:verdium_frame"
+        },
+        {
+          "type": "fusion:match_block",
+          "block": "voidminersremastered:solar_verdium_frame"
+        },
+        {
+          "type": "fusion:match_block",
+          "block": "voidminersremastered:azurine_frame"
+        },
+        {
+          "type": "fusion:match_block",
+          "block": "voidminersremastered:solar_azurine_frame"
+        },
+        {
+          "type": "fusion:match_block",
+          "block": "voidminersremastered:caerium_frame"
+        },
+        {
+          "type": "fusion:match_block",
+          "block": "voidminersremastered:solar_caerium_frame"
+        },
+        {
+          "type": "fusion:match_block",
+          "block": "voidminersremastered:amethystine_frame"
+        },
+        {
+          "type": "fusion:match_block",
+          "block": "voidminersremastered:solar_amethystine_frame"
+        },
+        {
+          "type": "fusion:match_block",
+          "block": "voidminersremastered:rosarium_frame"
+        },
+        {
+          "type": "fusion:match_block",
+          "block": "voidminersremastered:solar_rosarium_frame"
+        },
+        {
+          "type": "fusion:match_block",
+          "block": "voidminersremastered:ultimate_frame"
+        },
+        {
+          "type": "fusion:match_block",
+          "block": "voidminersremastered:solar_ultimate_frame"
+        }
+      ]
     },
     "layer1": {
       "type": "fusion:or",
@@ -424,14 +502,14 @@
         }
       },
       "from": [
-        0,
-        0,
-        0
+        -0.0,
+        -0.0,
+        -0.0
       ],
       "to": [
-        16,
-        16,
-        16
+        16.0,
+        16.0,
+        16.0
       ]
     },
     {
@@ -498,14 +576,14 @@
         }
       },
       "from": [
-        0,
-        0,
-        0
+        -0.002,
+        -0.002,
+        -0.002
       ],
       "to": [
-        16,
-        16,
-        16
+        16.002,
+        16.002,
+        16.002
       ]
     },
     {
@@ -572,14 +650,14 @@
         }
       },
       "from": [
-        0,
-        0,
-        0
+        -0.004,
+        -0.004,
+        -0.004
       ],
       "to": [
-        16,
-        16,
-        16
+        16.004,
+        16.004,
+        16.004
       ]
     },
     {
@@ -646,14 +724,14 @@
         }
       },
       "from": [
-        0,
-        0,
-        0
+        -0.006,
+        -0.006,
+        -0.006
       ],
       "to": [
-        16,
-        16,
-        16
+        16.006,
+        16.006,
+        16.006
       ]
     }
   ],

@@ -2,6 +2,8 @@ package nadiendev.voidminersremastered.common.compat.jei;
 
 import nadiendev.voidminersremastered.VoidMinersRemastered;
 import nadiendev.voidminersremastered.config.MinerConfigLoader;
+import nadiendev.voidminersremastered.expansion.mining.MinerKind;
+import nadiendev.voidminersremastered.expansion.mining.yield.YieldMath;
 import nadiendev.voidminersremastered.init.CrystalSet;
 import nadiendev.voidminersremastered.server.recipe.MinerRecipe;
 import mezz.jei.api.constants.VanillaTypes;
@@ -14,6 +16,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -26,6 +29,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.IdentityHashMap;
+import java.util.Map;
+import java.util.List;
+
+/**
+ * One tier of one miner family. Shows the exact chance (%) of each output for that tier in its dimension
+ * (weight / total weight, same math as the miner) and, on hover, the raw weight.
+ */
 public class MinerCategory implements IRecipeCategory<MinerRecipe> {
     public final Identifier UID;
     public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(VoidMinersRemastered.MODID, "textures/gui/jei_background.png");
@@ -40,14 +51,36 @@ public class MinerCategory implements IRecipeCategory<MinerRecipe> {
     private final IDrawable icon;
     public final Block blockIcon;
     public final int tier;
+    public final MinerKind kind;
+
+    /** Every miner recipe (all kinds), needed to compute the chances. */
+    private List<MinerRecipe> allRecipes = List.of();
+    private final Map<MinerRecipe, Double> percentCache = new IdentityHashMap<>();
 
     public MinerCategory(IGuiHelper guiHelper, Block blockIcon, int tier) {
-        UID = Identifier.fromNamespaceAndPath(VoidMinersRemastered.MODID, "miner/tier" + tier + "_miner");
+        this(guiHelper, blockIcon, tier, MinerKind.ORE);
+    }
+
+    public MinerCategory(IGuiHelper guiHelper, Block blockIcon, int tier, MinerKind kind) {
+        UID = kind == MinerKind.ORE
+                ? Identifier.fromNamespaceAndPath(VoidMinersRemastered.MODID, "miner/tier" + tier + "_miner")
+                : Identifier.fromNamespaceAndPath(VoidMinersRemastered.MODID, kind.id + "/tier" + tier);
         RECIPE_TYPE = new RecipeType<>(UID, MinerRecipe.class);
         this.background = guiHelper.createDrawable(TEXTURE, 0, 0, WIDTH, HEIGHT);
         this.icon = guiHelper.createDrawableIngredient(VanillaTypes.ITEM_STACK, blockIcon.asItem().getDefaultInstance());
         this.blockIcon = blockIcon;
         this.tier = tier;
+        this.kind = kind;
+    }
+
+    public void setAllRecipes(List<MinerRecipe> recipes) {
+        this.allRecipes = recipes;
+        this.percentCache.clear();
+    }
+
+    /** True if this category shows the recipe. */
+    public boolean accepts(MinerRecipe recipe) {
+        return recipe.appliesTo(kind.id, tier);
     }
 
     @Override
@@ -57,7 +90,10 @@ public class MinerCategory implements IRecipeCategory<MinerRecipe> {
 
     @Override
     public Component getTitle() {
-        return Component.translatable("gui.voidminersremastered.miner", tier);
+        if (kind == MinerKind.ORE) {
+            return Component.translatable("gui.voidminersremastered.miner", tier);
+        }
+        return Component.translatable("gui.voidminersremastered.mining.jei." + kind.id, tier);
     }
 
     /**
@@ -88,11 +124,15 @@ public class MinerCategory implements IRecipeCategory<MinerRecipe> {
         ).addItemStack(displayStack(minerRecipe.output().stack()));
     }
 
+    private double percent(MinerRecipe recipe) {
+        return percentCache.computeIfAbsent(recipe, r -> YieldMath.percentOf(allRecipes, r, tier));
+    }
+
     @Override
     public void draw(MinerRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor guiGraphics, double mouseX, double mouseY) {
         background.draw(guiGraphics, 0, 0);
 
-        Component weight = Component.translatable("tooltip.voidminersremastered.structure.weight", customFormat(recipe.output().weight));
+        Component chance = Component.literal(YieldMath.format(percent(recipe)));
 
         Identifier texture = Identifier.fromNamespaceAndPath(VoidMinersRemastered.MODID, "textures/gui/icon/" + getDimensionIcon(recipe.dimension()) + ".png");
         if (Minecraft.getInstance().getResourceManager().getResource(texture).isEmpty()) {
@@ -103,7 +143,7 @@ public class MinerCategory implements IRecipeCategory<MinerRecipe> {
 
         // GuiGraphics is gone; JEI hands out net.minecraft.client.gui.GuiGraphicsExtractor.
         // drawString(..) -> text(..), and blit(..) now takes the RenderPipeline up front.
-        guiGraphics.text(font, weight, 24, 4, 0xFFFFFFFF);
+        guiGraphics.text(font, chance, 24, 4, 0xFFFFFFFF);
         guiGraphics.blit(
             RenderPipelines.GUI_TEXTURED,
             texture,
@@ -125,6 +165,11 @@ public class MinerCategory implements IRecipeCategory<MinerRecipe> {
      */
     @Override
     public void getTooltip(ITooltipBuilder tooltip, MinerRecipe recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
+        // hovering the chance shows the raw weight
+        if (isHovering(mouseX, mouseY, 24, 0, 100, 14)) {
+            tooltip.add(Component.translatable("gui.voidminersremastered.mining.jei.weight", customFormat(recipe.output().weight)).withStyle(ChatFormatting.GRAY));
+            return;
+        }
         if (!isHovering(mouseX, mouseY, 105, 0, 121, 16)) {
             return;
         }

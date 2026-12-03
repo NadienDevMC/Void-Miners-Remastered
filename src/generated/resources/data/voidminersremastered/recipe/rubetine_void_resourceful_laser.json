@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "resourceful_laser.rubetine"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "voidminersremastered:rubetine_block",
+    "C": "voidminersremastered:rubetine_miner",
+    "G": "minecraft:glass",
+    "O": "minecraft:obsidian",
+    "T": "minecraft:iron_pickaxe"
+  },
+  "pattern": [
+    "GTG",
+    "GCG",
+    "BOB"
+  ],
+  "result": {
+    "id": "voidminersremastered:rubetine_void_resourceful_laser"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "resourceful_laser.amethystine"
+    },
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "umbraline"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "voidminersremastered:amethystine_block",
+    "C": "voidminersremastered:amethystine_miner",
+    "G": "minecraft:glass",
+    "O": "minecraft:obsidian",
+    "T": "minecraft:netherite_pickaxe",
+    "U": "voidminersremastered:umbraline_shard"
+  },
+  "pattern": [
+    "UTU",
+    "GCG",
+    "BOB"
+  ],
+  "result": {
+    "id": "voidminersremastered:amethystine_void_resourceful_laser"
+  }
+}

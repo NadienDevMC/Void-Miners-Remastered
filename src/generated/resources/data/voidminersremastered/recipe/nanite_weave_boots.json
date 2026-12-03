@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "nanobot_gear.armor"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "voidminersremastered:azurine",
+    "R": "minecraft:redstone_block"
+  },
+  "pattern": [
+    "CRC",
+    "C C"
+  ],
+  "result": {
+    "id": "voidminersremastered:nanite_weave_boots"
+  }
+}

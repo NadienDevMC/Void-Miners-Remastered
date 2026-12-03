@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "tempest_collector.rosarium"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "voidminersremastered:rosarium_block",
+    "C": "voidminersremastered:rosarium",
+    "O": "minecraft:obsidian",
+    "P": "voidminersremastered:amethystine_tempest_collector",
+    "X": "minecraft:lightning_rod"
+  },
+  "pattern": [
+    "CXC",
+    "XPX",
+    "BOB"
+  ],
+  "result": {
+    "id": "voidminersremastered:rosarium_tempest_collector"
+  }
+}

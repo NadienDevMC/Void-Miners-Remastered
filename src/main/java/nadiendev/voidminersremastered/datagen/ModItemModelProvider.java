@@ -1,6 +1,7 @@
 package nadiendev.voidminersremastered.datagen;
 
 import nadiendev.voidminersremastered.VoidMinersRemastered;
+import nadiendev.voidminersremastered.expansion.ExpansionModules;
 import nadiendev.voidminersremastered.init.CrystalSet;
 import nadiendev.voidminersremastered.init.ModItems;
 import nadiendev.voidminersremastered.init.SolarSet;
@@ -50,7 +51,8 @@ public class ModItemModelProvider extends ModelProvider {
     protected Stream<? extends Holder<Item>> getKnownItems() {
         return BuiltInRegistries.ITEM.listElements()
                 .filter(holder -> holder.getKey().identifier().getNamespace().equals(this.modId))
-                .filter(holder -> !(holder.value() instanceof BlockItem));
+                .filter(holder -> !(holder.value() instanceof BlockItem))
+                .filter(holder -> !ExpansionModules.ownsModels(holder.getKey().identifier()));
     }
 
     @Override
@@ -58,6 +60,7 @@ public class ModItemModelProvider extends ModelProvider {
         simpleItem(itemModels, ModItems.STRUCTURE_BUILDER);
         simpleItem(itemModels, ModItems.ULTIMATE_STELLAR_CORE);
         simpleItem(itemModels, ModItems.FACE_CONFIGURATOR);
+        simpleItemWithTexture(itemModels, ModItems.STRUCTURE_DECONSTRUCTOR, "structure_unbuilder");
 
         simpleItem(itemModels, ModItems.STORAGE_UPGRADE_MK1);
         simpleItem(itemModels, ModItems.STORAGE_UPGRADE_MK2);

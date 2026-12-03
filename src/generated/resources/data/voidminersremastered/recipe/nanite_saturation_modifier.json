@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "nanobot_effect.saturation"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "minecraft:hay_block",
+    "I": "minecraft:cooked_beef",
+    "N": "voidminersremastered:null_modifier"
+  },
+  "pattern": [
+    "GIG",
+    "INI",
+    "GIG"
+  ],
+  "result": {
+    "id": "voidminersremastered:nanite_saturation_modifier"
+  }
+}

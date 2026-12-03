@@ -5,11 +5,13 @@ import nadiendev.voidminersremastered.datagen.ModBlockTagGenerator;
 import nadiendev.voidminersremastered.init.ModBlocks;
 import nadiendev.voidminersremastered.init.CrystalSet;
 import nadiendev.voidminersremastered.util.MiscUtil;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.pattern.BlockInWorld;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
@@ -21,6 +23,9 @@ public class MinerMultiblocks {
 
     // IMPORTANT: variable to stop duplicate registration
     private static boolean INITIALIZED = false;
+
+    /** Layout of every pattern created here, by structure id (lets other miner families reuse the Void Miner shapes). */
+    private static final Map<String, List<List<String>>> LAYOUTS = new HashMap<>();
 
     public static final MultiBlockAislePatternBuilder RUBETINE = createAccessiblePattern(
             VoidMinersRemastered.MODID + ":miner_rubetine",
@@ -778,6 +783,7 @@ public class MinerMultiblocks {
     public static MultiBlockAislePatternBuilder createAccessiblePattern(String structure, List<List<String>> stringPattern, Map<Character, Predicate<BlockInWorld>> lookup, Map<Character, Supplier<BlockState>> blockProvider) {
         MultiBlockAislePatternBuilder pattern = MultiBlockAislePatternBuilder.start();
         List<List<List<BlockState>>> blocks = new ArrayList<>();
+        LAYOUTS.put(structure, stringPattern);
 
         for (List<String> strings : stringPattern) {
             pattern.aisle(strings.toArray(new String[]{}));
@@ -824,6 +830,39 @@ public class MinerMultiblocks {
         return toReturn;
     }
 
+
+    /**
+     * Registers another miner family on the shape of the Void Miner of the same tier: same frames, glass panels and
+     * modifier slots, only the controller differs. Path e.g. "laser_rubetine".
+     */
+    public static void registerVariant(String path, String tier, Block controller) {
+        List<List<String>> layout = LAYOUTS.get(VoidMinersRemastered.MODID + ":miner_" + tier);
+        CrystalSet set = null;
+        for (CrystalSet candidate : CrystalSet.sets()) {
+            if (candidate.name.equals(tier)) set = candidate;
+        }
+        if (layout == null || set == null) {
+            VoidMinersRemastered.LOGGER.error("No Void Miner layout for tier {}, {} not registered", tier, path);
+            return;
+        }
+        Block frame = set.FRAME.get();
+        MultiBlockAislePatternBuilder builder = createAccessiblePattern(
+                VoidMinersRemastered.MODID + ":" + path,
+                layout,
+                Map.of(
+                        '*', a -> a.getState().is(controller),
+                        'P', a -> a.getState().is(ModBlocks.GLASS_PANEL.get()),
+                        'F', a -> a.getState().is(frame),
+                        'M', a -> a.getState().is(ModBlockTagGenerator.MINER_MODIFIERS)
+                ),
+                Map.of(
+                        'P', ModBlocks.GLASS_PANEL.get()::defaultBlockState,
+                        'F', frame::defaultBlockState,
+                        'M', ModBlocks.NULL_MOD.get()::defaultBlockState
+                )
+        );
+        MANAGER.register(path, builder.build());
+    }
 
     public static void init() {
         if (INITIALIZED) {

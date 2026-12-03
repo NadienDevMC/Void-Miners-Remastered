@@ -1,0 +1,25 @@
+{
+  "values": [
+    "voidminersremastered:hydro_coolant_vent",
+    "voidminersremastered:frost_coolant_vent",
+    "voidminersremastered:cryo_coolant_vent",
+    "voidminersremastered:stasis_coolant_vent",
+    "voidminersremastered:nanite_speed_modifier",
+    "voidminersremastered:nanite_haste_modifier",
+    "voidminersremastered:nanite_strength_modifier",
+    "voidminersremastered:nanite_resistance_modifier",
+    "voidminersremastered:nanite_regeneration_modifier",
+    "voidminersremastered:nanite_jump_boost_modifier",
+    "voidminersremastered:nanite_night_vision_modifier",
+    "voidminersremastered:nanite_water_breathing_modifier",
+    "voidminersremastered:nanite_fire_resistance_modifier",
+    "voidminersremastered:nanite_luck_modifier",
+    "voidminersremastered:nanite_dolphins_grace_modifier",
+    "voidminersremastered:nanite_slow_falling_modifier",
+    "voidminersremastered:nanite_health_boost_modifier",
+    "voidminersremastered:nanite_flight_modifier",
+    "voidminersremastered:nanite_flight_speed_modifier",
+    "voidminersremastered:nanite_saturation_modifier",
+    "voidminersremastered:null_modifier"
+  ]
+}

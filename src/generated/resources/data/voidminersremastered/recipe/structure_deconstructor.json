@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "structure_deconstructor"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "voidminersremastered:structure_panel",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "IRI",
+    "RPR",
+    "I I"
+  ],
+  "result": {
+    "id": "voidminersremastered:structure_deconstructor"
+  }
+}

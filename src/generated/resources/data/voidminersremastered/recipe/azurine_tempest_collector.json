@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "tempest_collector.azurine"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "voidminersremastered:azurine_block",
+    "C": "voidminersremastered:azurine",
+    "O": "minecraft:obsidian",
+    "P": "voidminersremastered:verdium_tempest_collector",
+    "X": "minecraft:lightning_rod"
+  },
+  "pattern": [
+    "CXC",
+    "XPX",
+    "BOB"
+  ],
+  "result": {
+    "id": "voidminersremastered:azurine_tempest_collector"
+  }
+}

@@ -24,6 +24,10 @@ public class ModifierBlock extends ColoredBlock {
         this.type = type;
     }
 
+    public ModifierType getType() {
+        return type;
+    }
+
     /**
      * Block#appendHoverText was removed in 26.1.2, so the modifier tooltip is emitted from
      * {@link nadiendev.voidminersremastered.world.item.ColoredBlockItem} instead, which calls this.

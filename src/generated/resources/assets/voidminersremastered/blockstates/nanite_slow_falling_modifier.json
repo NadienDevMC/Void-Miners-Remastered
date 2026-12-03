@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "voidminersremastered:block/nanobot/nanite_slow_falling_modifier"
+    }
+  }
+}

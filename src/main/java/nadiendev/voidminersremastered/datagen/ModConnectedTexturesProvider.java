@@ -58,6 +58,14 @@ public class ModConnectedTexturesProvider implements DataProvider {
         MODELS.forEach((name, entry) -> entry.textures().values().forEach(texture ->
                 usersByTexture.computeIfAbsent(texture, t -> new LinkedHashSet<>()).add(name)));
 
+        // every tier frame (and the base frame) connects to every other frame, so two structures of different tiers join
+        Set<String> frameBlocks = new LinkedHashSet<>();
+        usersByTexture.forEach((texture, users) -> {
+            if (texture.endsWith("/frame") && !texture.contains("_core/")) {
+                frameBlocks.addAll(users);
+            }
+        });
+
         MODELS.forEach((name, entry) -> {
             boolean connected = entry.textures().values().stream().anyMatch(CONNECTED_TEXTURES::contains);
             if (!connected) {
@@ -68,7 +76,7 @@ public class ModConnectedTexturesProvider implements DataProvider {
             fusion.addProperty("loader", "fusion:model");
             fusion.addProperty("type", "fusion:connecting");
             JsonObject connections = new JsonObject();
-            entry.textures().forEach((key, texture) -> connections.add(key, connectionPredicate(texture, usersByTexture)));
+            entry.textures().forEach((key, texture) -> connections.add(key, connectionPredicate(texture, usersByTexture, frameBlocks)));
             fusion.add("connections", connections);
             futures.add(DataProvider.saveStable(output, fusion, modelPath(FUSION_PACK, name)));
         });
@@ -83,8 +91,11 @@ public class ModConnectedTexturesProvider implements DataProvider {
             "cube_all", List.of("all")
     );
 
-    private static JsonObject connectionPredicate(String texture, Map<String, Set<String>> usersByTexture) {
+    private static JsonObject connectionPredicate(String texture, Map<String, Set<String>> usersByTexture, Set<String> frameBlocks) {
         Set<String> users = usersByTexture.getOrDefault(texture, Set.of());
+        if (texture.endsWith("/frame") && !texture.contains("_core/") && frameBlocks.size() > 1) {
+            users = frameBlocks;
+        }
         JsonObject predicate = new JsonObject();
         if (!CONNECTED_TEXTURES.contains(texture) || users.size() <= 1) {
             predicate.addProperty("type", "fusion:is_same_block");
@@ -119,17 +130,20 @@ public class ModConnectedTexturesProvider implements DataProvider {
         json.add("textures", textures);
 
         JsonArray elements = new JsonArray();
-        for (String layer : layers) {
-            elements.add(fullCube("#" + layer));
+        for (int i = 0; i < layers.size(); i++) {
+            elements.add(fullCube("#" + layers.get(i), i * LAYER_STEP));
         }
         json.add("elements", elements);
         return json;
     }
 
-    private static JsonObject fullCube(String texture) {
+    /** Layer k is inflated by k * LAYER_STEP so the stacked layers never share the exact same plane (z-fighting). */
+    private static final double LAYER_STEP = 0.002;
+
+    private static JsonObject fullCube(String texture, double inflate) {
         JsonObject element = new JsonObject();
-        element.add("from", vector(0, 0, 0));
-        element.add("to", vector(16, 16, 16));
+        element.add("from", vector(-inflate, -inflate, -inflate));
+        element.add("to", vector(16 + inflate, 16 + inflate, 16 + inflate));
 
         JsonObject faces = new JsonObject();
         for (String side : new String[]{"north", "east", "south", "west", "up", "down"}) {
@@ -148,7 +162,7 @@ public class ModConnectedTexturesProvider implements DataProvider {
         return element;
     }
 
-    private static JsonArray vector(int x, int y, int z) {
+    private static JsonArray vector(double x, double y, double z) {
         JsonArray array = new JsonArray();
         array.add(x);
         array.add(y);

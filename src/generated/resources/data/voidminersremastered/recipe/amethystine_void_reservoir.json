@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "void_reservoir.amethystine"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "voidminersremastered:amethystine_block",
+    "C": "voidminersremastered:amethystine",
+    "O": "minecraft:obsidian",
+    "P": "voidminersremastered:caerium_void_reservoir",
+    "X": "minecraft:redstone_block"
+  },
+  "pattern": [
+    "CXC",
+    "XPX",
+    "BOB"
+  ],
+  "result": {
+    "id": "voidminersremastered:amethystine_void_reservoir"
+  }
+}

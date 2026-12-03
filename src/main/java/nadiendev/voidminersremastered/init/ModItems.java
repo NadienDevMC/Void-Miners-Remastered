@@ -5,6 +5,7 @@ import nadiendev.voidminersremastered.config.MinerConfigLoader;
 import nadiendev.voidminersremastered.world.item.FaceConfiguratorItem;
 import nadiendev.voidminersremastered.world.item.MaxStorageUpgradeItem;
 import nadiendev.voidminersremastered.world.item.StructureBuilderItem;
+import nadiendev.voidminersremastered.world.item.StructureDeconstructorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -20,6 +21,9 @@ public class ModItems {
     // registerItem(...), which calls setId for us. Plain register(Supplier) would NPE at construction.
     public static final DeferredItem<Item> STRUCTURE_BUILDER = ITEMS.<Item>registerItem("structure_builder",
         StructureBuilderItem::new, () -> new Item.Properties().stacksTo(1));
+
+    public static final DeferredItem<Item> STRUCTURE_DECONSTRUCTOR = ITEMS.<Item>registerItem("structure_deconstructor",
+        StructureDeconstructorItem::new, () -> new Item.Properties().stacksTo(1));
 
     public static final DeferredItem<Item> ULTIMATE_STELLAR_CORE = ITEMS.<Item>registerItem("ultimate_stellar_core",
             Item::new, () -> new Item.Properties().rarity(Rarity.EPIC));

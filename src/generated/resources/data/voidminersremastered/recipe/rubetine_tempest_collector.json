@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "tempest_collector.rubetine"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "voidminersremastered:rubetine_block",
+    "C": "voidminersremastered:rubetine",
+    "O": "minecraft:obsidian",
+    "P": "voidminersremastered:frame_base",
+    "X": "minecraft:lightning_rod"
+  },
+  "pattern": [
+    "CXC",
+    "XPX",
+    "BOB"
+  ],
+  "result": {
+    "id": "voidminersremastered:rubetine_tempest_collector"
+  }
+}

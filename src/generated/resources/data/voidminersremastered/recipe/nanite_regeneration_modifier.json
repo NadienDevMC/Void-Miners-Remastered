@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "nanobot_effect.regeneration"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "minecraft:glowstone_dust",
+    "I": "minecraft:ghast_tear",
+    "N": "voidminersremastered:null_modifier"
+  },
+  "pattern": [
+    "GIG",
+    "INI",
+    "GIG"
+  ],
+  "result": {
+    "id": "voidminersremastered:nanite_regeneration_modifier"
+  }
+}

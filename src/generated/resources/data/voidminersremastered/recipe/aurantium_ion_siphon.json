@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "tempest_collector.aurantium"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "voidminersremastered:aurantium",
+    "M": "voidminersremastered:rubetine_ion_siphon",
+    "W": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "CWC",
+    "WMW",
+    "CWC"
+  ],
+  "result": {
+    "id": "voidminersremastered:aurantium_ion_siphon"
+  }
+}

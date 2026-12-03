@@ -77,8 +77,8 @@ jobs:
           RELEASE_TYPE=release
           if [[ "$COMMIT_MESSAGE" =~ \[curseforge\ (alpha|beta|release)\] ]]; then RELEASE_TYPE="${BASH_REMATCH[1]}"; fi
 
-          # CHANGELOG.md only holds the notes of the current version, under a title line
-          CHANGELOG=$(awk '/^# /{ next } 1' CHANGELOG.md)
+          # CHANGELOG.md has one section per version ("## 🚀 [<mod_version>-<mc>] ..."); only the current one is sent
+          CHANGELOG=$(awk -v v="$MOD_VERSION" '/^## /{ if (found) exit; if (index($0, "## " v " ") == 1 || index($0, "## [" v "]") == 1 || index($0, "## 🚀 [" v "-") == 1) found=1 } found' CHANGELOG.md)
           [ -n "$CHANGELOG" ] || CHANGELOG="Void Miners Remastered $MOD_VERSION for Minecraft $MC."
 
           # A jar that is already on CurseForge (marked with a tag once it was uploaded) is not uploaded again

@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "cooling.stasis"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:end_crystal",
+    "I": "minecraft:blue_ice",
+    "V": "voidminersremastered:cryo_coolant_vent"
+  },
+  "pattern": [
+    "CIC",
+    "IVI",
+    "CIC"
+  ],
+  "result": {
+    "id": "voidminersremastered:stasis_coolant_vent"
+  }
+}

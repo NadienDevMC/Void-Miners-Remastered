@@ -7,6 +7,7 @@ import nadiendev.voidminersremastered.world.block.entity.HaltReason;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
 import snownee.jade.api.BlockAccessor;
@@ -72,6 +73,30 @@ public enum MinerClientProvider implements IBlockComponentProvider {
             }
 
             tooltip.add(reason);
+        }
+
+        // mining expansion: kind modifiers (Void Resourceful Laser), resonator, heat
+        if (serverData.getBooleanOr("NeedsKind", false)) {
+            tooltip.add(Component.translatable("jade.voidminersremastered.mining.needs_kind"));
+        } else if (!serverData.getStringOr("Kinds", "").isEmpty()) {
+            MutableComponent kinds = Component.empty();
+            for (String id : serverData.getStringOr("Kinds", "").split(",")) {
+                if (id.isEmpty()) continue;
+                if (!kinds.getSiblings().isEmpty()) kinds.append(Component.literal(", "));
+                kinds.append(Component.translatable("gui.voidminersremastered.mining.kind." + id));
+            }
+            tooltip.add(Component.translatable("jade.voidminersremastered.mining.kinds", kinds));
+        }
+        if (serverData.contains("Resonator")) {
+            Identifier resonatorId = Identifier.tryParse(serverData.getStringOr("Resonator", ""));
+            if (resonatorId != null && BuiltInRegistries.ITEM.getValue(resonatorId) != Items.AIR) {
+                tooltip.add(Component.translatable("jade.voidminersremastered.mining.resonator",
+                        Component.translatable(BuiltInRegistries.ITEM.getValue(resonatorId).getDescriptionId()),
+                        serverData.getIntOr("ResonatorCharges", 0)));
+            }
+        }
+        if (serverData.contains("Heat") && serverData.getFloatOr("Heat", 0f) > 0.05f) {
+            tooltip.add(Component.translatable("jade.voidminersremastered.mining.heat", String.format("%.1f", serverData.getFloatOr("Heat", 0f))));
         }
 
         if (serverData.contains("Progress") && serverData.contains("MaxProgress")) {

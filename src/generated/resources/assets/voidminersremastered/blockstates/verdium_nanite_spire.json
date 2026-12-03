@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "voidminersremastered:block/nanobot/verdium_nanite_spire",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "voidminersremastered:block/nanobot/verdium_nanite_spire"
+    },
+    "facing=south": {
+      "model": "voidminersremastered:block/nanobot/verdium_nanite_spire",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "voidminersremastered:block/nanobot/verdium_nanite_spire",
+      "y": 270
+    }
+  }
+}

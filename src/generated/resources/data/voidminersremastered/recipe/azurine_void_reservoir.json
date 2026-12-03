@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "void_reservoir.azurine"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "voidminersremastered:azurine_block",
+    "C": "voidminersremastered:azurine",
+    "O": "minecraft:obsidian",
+    "P": "voidminersremastered:verdium_void_reservoir",
+    "X": "minecraft:redstone_block"
+  },
+  "pattern": [
+    "CXC",
+    "XPX",
+    "BOB"
+  ],
+  "result": {
+    "id": "voidminersremastered:azurine_void_reservoir"
+  }
+}

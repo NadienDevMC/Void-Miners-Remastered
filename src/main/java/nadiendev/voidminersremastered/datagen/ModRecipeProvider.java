@@ -1,6 +1,7 @@
 package nadiendev.voidminersremastered.datagen;
 
 import nadiendev.voidminersremastered.VoidMinersRemastered;
+import nadiendev.voidminersremastered.common.condition.FeatureEnabledCondition;
 import nadiendev.voidminersremastered.init.ModBlocks;
 import nadiendev.voidminersremastered.init.CrystalSet;
 import nadiendev.voidminersremastered.init.ModItems;
@@ -33,6 +34,11 @@ public class ModRecipeProvider extends RecipeProvider {
         super(registries, output);
     }
 
+    /** Recipes of a disabled feature (voidminers-features.json5) are not loaded. */
+    private static RecipeOutput feature(RecipeOutput output, String key) {
+        return output.withConditions(new FeatureEnabledCondition(key));
+    }
+
     @Override
     protected void buildRecipes() {
 
@@ -47,7 +53,21 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('P', ModBlocks.STRUCTURE_PANEL.get())
                 .define('S', Items.STICK)
                 .unlockedBy("hasItem", this.has(ModBlocks.STRUCTURE_PANEL.get()))
-                .save(this.output);
+                .save(feature(this.output, "structure_builder"));
+
+        this.shaped(
+                        RecipeCategory.MISC,
+                        ModItems.STRUCTURE_DECONSTRUCTOR.get(),
+                        1
+                )
+                .pattern("IRI")
+                .pattern("RPR")
+                .pattern("I I")
+                .define('I', Items.IRON_INGOT)
+                .define('R', Items.REDSTONE)
+                .define('P', ModBlocks.STRUCTURE_PANEL.get())
+                .unlockedBy("hasItem", this.has(ModBlocks.STRUCTURE_PANEL.get()))
+                .save(feature(this.output, "structure_deconstructor"));
 
         this.shaped(
                         RecipeCategory.MISC,
@@ -124,6 +144,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 continue;
             }
 
+            RecipeOutput minerOut = feature(this.output, "void_miner." + set.name);
+
             this.shaped(
                             RecipeCategory.MISC,
                             set.CONTROLLER.get(),
@@ -137,7 +159,7 @@ public class ModRecipeProvider extends RecipeProvider {
                     .define('O', Blocks.OBSIDIAN)
                     .define('C', i > 0 ? allSets.get(i - 1).CONTROLLER.get() : Items.DIAMOND)
                     .unlockedBy("hasItem", this.has(set.CRYSTAL_BLOCK.get()))
-                    .save(this.output);
+                    .save(minerOut);
 
             this.shaped(
                             RecipeCategory.MISC,
@@ -151,7 +173,7 @@ public class ModRecipeProvider extends RecipeProvider {
                     .define('c', Items.SUGAR)
                     .define('M', i > 0 ? allSets.get(i - 1).SPEED_MOD.get() : ModBlocks.NULL_MOD.get())
                     .unlockedBy("hasItem", this.has(ModBlocks.NULL_MOD.get()))
-                    .save(this.output);
+                    .save(minerOut);
 
             this.shaped(
                             RecipeCategory.MISC,
@@ -165,7 +187,7 @@ public class ModRecipeProvider extends RecipeProvider {
                     .define('O', Blocks.OBSIDIAN)
                     .define('F', i > 0 ? allSets.get(i - 1).FRAME.get() : ModBlocks.FRAME_BASE.get())
                     .unlockedBy("hasItem", this.has(ModBlocks.FRAME_BASE.get()))
-                    .save(this.output);
+                    .save(minerOut);
 
             this.shaped(
                             RecipeCategory.MISC,
@@ -179,7 +201,7 @@ public class ModRecipeProvider extends RecipeProvider {
                     .define('c', Items.REDSTONE)
                     .define('M', i > 0 ? allSets.get(i - 1).ENERGY_MOD.get() : ModBlocks.NULL_MOD.get())
                     .unlockedBy("hasItem", this.has(ModBlocks.NULL_MOD.get()))
-                    .save(this.output);
+                    .save(minerOut);
 
             this.shaped(
                             RecipeCategory.MISC,
@@ -193,7 +215,7 @@ public class ModRecipeProvider extends RecipeProvider {
                     .define('c', Items.DIAMOND)
                     .define('M', i > 0 ? allSets.get(i - 1).ITEM_MOD.get() : ModBlocks.NULL_MOD.get())
                     .unlockedBy("hasItem", this.has(ModBlocks.NULL_MOD.get()))
-                    .save(this.output);
+                    .save(minerOut);
 
             this.shapeless(
                             RecipeCategory.MISC,
@@ -222,6 +244,7 @@ public class ModRecipeProvider extends RecipeProvider {
                     .save(this.output, recipeKey(set.name + "_crystal_from_block"));
         }
 
+        RecipeOutput ultimateMinerOut = feature(this.output, "void_miner.ultimate");
         // Custom ultimate recipes (no standalone crystal item available)
         this.shaped(
                         RecipeCategory.MISC,
@@ -236,7 +259,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('O', Blocks.OBSIDIAN)
                 .define('C', CrystalSet.ROSARIUM.CONTROLLER.get())
                 .unlockedBy("hasItem", this.has(CrystalSet.ULTIMATE.CRYSTAL_BLOCK.get()))
-                .save(this.output);
+                .save(ultimateMinerOut);
 
         this.shaped(
                         RecipeCategory.MISC,
@@ -264,7 +287,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('N', Items.NETHER_STAR)
                 .define('F', CrystalSet.ROSARIUM.FRAME.get())
                 .unlockedBy("hasItem", this.has(CrystalSet.ROSARIUM.FRAME.get()))
-                .save(this.output);
+                .save(ultimateMinerOut);
 
         this.shaped(
                         RecipeCategory.MISC,
@@ -278,7 +301,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('c', Items.SUGAR)
                 .define('M', CrystalSet.ROSARIUM.SPEED_MOD.get())
                 .unlockedBy("hasItem", this.has(CrystalSet.ROSARIUM.SPEED_MOD.get()))
-                .save(this.output);
+                .save(ultimateMinerOut);
 
         this.shaped(
                         RecipeCategory.MISC,
@@ -292,7 +315,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('c', Items.REDSTONE)
                 .define('M', CrystalSet.ROSARIUM.ENERGY_MOD.get())
                 .unlockedBy("hasItem", this.has(CrystalSet.ROSARIUM.ENERGY_MOD.get()))
-                .save(this.output);
+                .save(ultimateMinerOut);
 
         this.shaped(
                         RecipeCategory.MISC,
@@ -306,7 +329,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('c', Items.DIAMOND)
                 .define('M', CrystalSet.ROSARIUM.ITEM_MOD.get())
                 .unlockedBy("hasItem", this.has(CrystalSet.ROSARIUM.ITEM_MOD.get()))
-                .save(this.output);
+                .save(ultimateMinerOut);
 
         List<SolarSet> allSolarSets = SolarSet.sets();
         for (int i = 0; i < allSolarSets.size(); i++) {
@@ -316,6 +339,8 @@ public class ModRecipeProvider extends RecipeProvider {
             if (set.CRYSTAL == null) {
                 continue;
             }
+
+            RecipeOutput solarOut = feature(this.output, "solar_panel." + set.name);
 
             this.shaped(
                             RecipeCategory.MISC,
@@ -330,7 +355,7 @@ public class ModRecipeProvider extends RecipeProvider {
                     .define('O', Items.DAYLIGHT_DETECTOR)
                     .define('C', i > 0 ? allSolarSets.get(i - 1).CONTROLLER.get() : Items.REDSTONE_BLOCK)
                     .unlockedBy("hasItem", this.has(set.CRYSTAL_BLOCK.get()))
-                    .save(this.output);
+                    .save(solarOut);
 
             this.shaped(
                             RecipeCategory.MISC,
@@ -344,7 +369,7 @@ public class ModRecipeProvider extends RecipeProvider {
                     .define('c', Items.GLOWSTONE_DUST)
                     .define('P', i > 0 ? allSolarSets.get(i - 1).CRYSTAL.get() : Items.REDSTONE)
                     .unlockedBy("hasItem", this.has(i > 0 ? allSolarSets.get(i - 1).CRYSTAL.get() : Items.REDSTONE))
-                    .save(this.output);
+                    .save(solarOut);
 
             this.shaped(
                             RecipeCategory.MISC,
@@ -358,7 +383,7 @@ public class ModRecipeProvider extends RecipeProvider {
                     .define('G', Items.GOLD_INGOT)
                     .define('F', i > 0 ? allSolarSets.get(i - 1).FRAME.get() : ModBlocks.FRAME_BASE.get())
                     .unlockedBy("hasItem", this.has(ModBlocks.FRAME_BASE.get()))
-                    .save(this.output);
+                    .save(solarOut);
 
             this.shapeless(
                             RecipeCategory.MISC,
@@ -375,7 +400,7 @@ public class ModRecipeProvider extends RecipeProvider {
                     .requires(set.CRYSTAL.get())
                     .requires(set.CRYSTAL.get())
                     .unlockedBy("hasItem", this.has(set.CRYSTAL.get()))
-                    .save(this.output);
+                    .save(solarOut);
 
             // Solar efficiency modifier recipes
             this.shaped(
@@ -390,7 +415,7 @@ public class ModRecipeProvider extends RecipeProvider {
                     .define('r', Items.REDSTONE_BLOCK)
                     .define('M', i > 0 ? allSolarSets.get(i - 1).EFFICIENCY_MOD.get() : ModBlocks.NULL_MOD.get())
                     .unlockedBy("hasItem", this.has(ModBlocks.NULL_MOD.get()))
-                    .save(this.output);
+                    .save(solarOut);
 
             // Solar weather modifier recipes
             this.shaped(
@@ -405,7 +430,7 @@ public class ModRecipeProvider extends RecipeProvider {
                     .define('p', Items.PHANTOM_MEMBRANE)
                     .define('M', i > 0 ? allSolarSets.get(i - 1).WEATHER_MOD.get() : ModBlocks.NULL_MOD.get())
                     .unlockedBy("hasItem", this.has(ModBlocks.NULL_MOD.get()))
-                    .save(this.output);
+                    .save(solarOut);
 
             this.shapeless(
                             RecipeCategory.MISC,
@@ -414,8 +439,10 @@ public class ModRecipeProvider extends RecipeProvider {
                     )
                     .requires(set.CRYSTAL_BLOCK.get())
                     .unlockedBy("hasItem", this.has(set.CRYSTAL_BLOCK.get()))
-                    .save(this.output, recipeKey("solar_" + set.name + "_crystal_from_block"));
+                    .save(solarOut, recipeKey("solar_" + set.name + "_crystal_from_block"));
         }
+
+        RecipeOutput ultimateSolarOut = feature(this.output, "solar_panel.ultimate");
 
         this.shaped(
                         RecipeCategory.MISC,
@@ -428,7 +455,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('C', SolarSet.ROSARIUM.CRYSTAL_BLOCK.get())
                 .define('P', Items.NETHER_STAR)
                 .unlockedBy("hasItem", this.has(SolarSet.ROSARIUM.CRYSTAL_BLOCK.get()))
-                .save(this.output);
+                .save(ultimateSolarOut);
 
         this.shaped(
                         RecipeCategory.MISC,
@@ -443,7 +470,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('O', Blocks.DAYLIGHT_DETECTOR)
                 .define('C', SolarSet.ROSARIUM.CONTROLLER.get())
                 .unlockedBy("hasItem", this.has(SolarSet.ULTIMATE.CRYSTAL_BLOCK.get()))
-                .save(this.output);
+                .save(ultimateSolarOut);
 
         this.shaped(
                         RecipeCategory.MISC,
@@ -457,7 +484,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('O', Items.GOLD_INGOT)
                 .define('F', SolarSet.ROSARIUM.FRAME.get())
                 .unlockedBy("hasItem", this.has(SolarSet.ROSARIUM.FRAME.get()))
-                .save(this.output);
+                .save(ultimateSolarOut);
 
         this.shaped(
                         RecipeCategory.MISC,
@@ -471,7 +498,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('c', Blocks.REDSTONE_BLOCK)
                 .define('M', SolarSet.ROSARIUM.EFFICIENCY_MOD.get())
                 .unlockedBy("hasItem", this.has(SolarSet.ROSARIUM.EFFICIENCY_MOD.get()))
-                .save(this.output);
+                .save(ultimateSolarOut);
 
         this.shaped(
                         RecipeCategory.MISC,
@@ -485,7 +512,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('c', Items.PHANTOM_MEMBRANE)
                 .define('M', SolarSet.ROSARIUM.WEATHER_MOD.get())
                 .unlockedBy("hasItem", this.has(SolarSet.ROSARIUM.WEATHER_MOD.get()))
-                .save(this.output);
+                .save(ultimateSolarOut);
 
         List<WeightedStack> OVERWORLD = List.of(
                 new WeightedStack(Items.EMERALD_ORE, 1f),
@@ -574,7 +601,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('I', Items.IRON_INGOT)
                 .define('R', Items.REDSTONE)
                 .unlockedBy("hasItem", this.has(Items.IRON_INGOT))
-                .save(this.output);
+                .save(feature(this.output, "face_configurator"));
 
         this.shaped(
                         RecipeCategory.MISC,
@@ -587,7 +614,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('D', Items.DIAMOND_BLOCK)
                 .define('G', CrystalSet.CITRINETINE.CRYSTAL.get())
                 .unlockedBy("hasItem", this.has(CrystalSet.CITRINETINE.CRYSTAL.get()))
-                .save(this.output);
+                .save(feature(this.output, "storage_upgrades.mk1"));
 
         this.shaped(
                         RecipeCategory.MISC,
@@ -601,7 +628,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('T', ModItems.STORAGE_UPGRADE_MK1.get())
                 .define('C', CrystalSet.CAERIUM.CRYSTAL.get())
                 .unlockedBy("hasItem", this.has(ModItems.STORAGE_UPGRADE_MK1.get()))
-                .save(this.output);
+                .save(feature(this.output, "storage_upgrades.mk2"));
 
         this.shaped(
                         RecipeCategory.MISC,
@@ -615,7 +642,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('T', ModItems.STORAGE_UPGRADE_MK2.get())
                 .define('C', ModItems.ULTIMATE_STELLAR_CORE.get())
                 .unlockedBy("hasItem", this.has(ModItems.STORAGE_UPGRADE_MK2.get()))
-                .save(this.output);
+                .save(feature(this.output, "storage_upgrades.mk3"));
 
 
     }

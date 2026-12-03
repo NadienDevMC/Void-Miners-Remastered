@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "void_reservoir.rosarium"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "voidminersremastered:rosarium_block",
+    "C": "voidminersremastered:rosarium",
+    "O": "minecraft:obsidian",
+    "P": "voidminersremastered:amethystine_void_reservoir",
+    "X": "minecraft:redstone_block"
+  },
+  "pattern": [
+    "CXC",
+    "XPX",
+    "BOB"
+  ],
+  "result": {
+    "id": "voidminersremastered:rosarium_void_reservoir"
+  }
+}

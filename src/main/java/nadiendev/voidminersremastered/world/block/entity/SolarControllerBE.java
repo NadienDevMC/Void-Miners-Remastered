@@ -2,7 +2,9 @@ package nadiendev.voidminersremastered.world.block.entity;
 
 import nadiendev.voidminersremastered.VoidMinersRemastered;
 import nadiendev.voidminersremastered.common.energy.SolarEnergyStorage;
+import nadiendev.voidminersremastered.config.FeatureConfig;
 import nadiendev.voidminersremastered.config.SolarConfigLoader;
+import nadiendev.voidminersremastered.expansion.energy.heat.HeatApi;
 import nadiendev.voidminersremastered.init.ModRarities;
 import nadiendev.voidminersremastered.world.block.ModifierBlock;
 import nadiendev.voidminersremastered.init.ModBlockEntities;
@@ -36,7 +38,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
-public class SolarControllerBE extends BlockEntity {
+public class SolarControllerBE extends BlockEntity implements StructureDeconstructable {
     private SolarEnergyStorage energyHandler = createEnergyStorage(Long.MAX_VALUE, 0, Long.MAX_VALUE, 0);
 
     private SolarEnergyStorage createEnergyStorage(long capacity, long maxReceive, long maxExtract, long energy) {
@@ -64,6 +66,10 @@ public class SolarControllerBE extends BlockEntity {
     private HaltReason haltReason = HaltReason.NONE;
 
     private int checkStructureTTL = 0;
+
+    private float heat = 0f;
+
+    private int coolingPower = 0;
 
     @Nullable
     private Direction exportSide = null;
@@ -157,6 +163,8 @@ public class SolarControllerBE extends BlockEntity {
         tooltip.add(Component.translatable("tooltip.voidminersremastered.controller.generation").withStyle(net.minecraft.ChatFormatting.GREEN)
                 .append(Component.literal(String.format("%,d RF/tick", getRFPerTick(getSolarEfficiency()))).withStyle(net.minecraft.ChatFormatting.WHITE)));
 
+        HeatApi.appendTooltip(heat, coolingPower, tooltip);
+
         tooltip.add(Component.translatable("tooltip.voidminersremastered.controller.efficiency").withStyle(net.minecraft.ChatFormatting.YELLOW)
                 .append(Component.literal(String.format("%.2f%%", getSolarEfficiency() * 100)).withStyle(net.minecraft.ChatFormatting.WHITE)));
 
@@ -217,6 +225,8 @@ public class SolarControllerBE extends BlockEntity {
         data.putBoolean("showStructure", showStructure);
         data.putBoolean("foundStructure", foundStructure);
         data.putBoolean("canSeeSky", canSeeSky);
+        data.putFloat("heat", heat);
+        data.putInt("coolingPower", coolingPower);
         if (exportSide != null) data.putString("exportSide", exportSide.getName());
     }
 
@@ -239,6 +249,8 @@ public class SolarControllerBE extends BlockEntity {
         this.showStructure = data.getBooleanOr("showStructure", this.showStructure);
         this.foundStructure = data.getBooleanOr("foundStructure", this.foundStructure);
         this.canSeeSky = data.getBooleanOr("canSeeSky", this.canSeeSky);
+        this.heat = data.getFloatOr("heat", 0f);
+        this.coolingPower = data.getIntOr("coolingPower", 0);
         this.exportSide = data.getString("exportSide").map(Direction::byName).orElse(null);
 
         sync();
@@ -277,6 +289,10 @@ public class SolarControllerBE extends BlockEntity {
             setup(structure, name);
         }
 
+        if (!FeatureConfig.isEnabled("solar_panel." + tierName())) {
+            return;
+        }
+
         if(this.lastProcessedGameTime != gameTime) {
             if(checkStructureTTL == 0) {
                 checkStructure(level, pPos);
@@ -299,6 +315,7 @@ public class SolarControllerBE extends BlockEntity {
 
         if(!canSeeSky) {
             haltReason = HaltReason.NO_SKY_VIEW;
+            heat = HeatApi.updateHeat(heat, "solar_panel", tierName(), false, coolingPower);
             return;
         }
 
@@ -308,10 +325,13 @@ public class SolarControllerBE extends BlockEntity {
 
         if (energyFull) {
             haltReason = HaltReason.POWER_FULL;
+            heat = HeatApi.updateHeat(heat, "solar_panel", tierName(), false, coolingPower);
             return;
         }
 
-        energyHandler.addLongEnergy(getRFPerTick(getSolarEfficiency()));
+        long generated = getRFPerTick(getSolarEfficiency());
+        energyHandler.addLongEnergy(generated);
+        heat = HeatApi.updateHeat(heat, "solar_panel", tierName(), generated > 0, coolingPower);
 
         haltReason = HaltReason.NONE;
 
@@ -377,6 +397,8 @@ public class SolarControllerBE extends BlockEntity {
         rfPerTick *= efficiencyModifier;
 
         rfPerTick *= efficiency;
+
+        rfPerTick *= HeatApi.efficiency(heat, "solar_panel");
 
         return rfPerTick;
     }
@@ -454,6 +476,7 @@ public class SolarControllerBE extends BlockEntity {
 
         modifierMap.clear();
         foundStructure = true;
+        coolingPower = HeatApi.coolingPower(result.blocks());
         result.blocks().stream()
                 .filter(block -> block.getState().getBlock() instanceof ModifierBlock)
                 .forEach(block -> {
@@ -464,8 +487,22 @@ public class SolarControllerBE extends BlockEntity {
                 });
     }
 
+    private String tierName() {
+        return name == null ? "" : name.replace("solar_", "");
+    }
+
     public Identifier getStructure() {
         return structure;
+    }
+
+    @Override
+    public List<BlockPos> structurePositions() {
+        if (level == null || structure == null) return List.of();
+        MultiBlockPattern pattern = SolarMultiblocks.MANAGER.getStructure(structure);
+        if (pattern == null) return List.of();
+        MultiBlockMatchResult result = pattern.matchesWithResult(level, worldPosition, Rotation.NONE);
+        if (result == null) result = pattern.matchesWithResult(level, worldPosition, Rotation.CLOCKWISE_90);
+        return result == null ? List.of() : StructureDeconstructable.positionsOf(result.blocks(), worldPosition);
     }
 
     public HaltReason getHaltReason() {

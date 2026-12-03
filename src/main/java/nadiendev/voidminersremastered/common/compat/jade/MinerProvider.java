@@ -1,6 +1,7 @@
 package nadiendev.voidminersremastered.common.compat.jade;
 
 import nadiendev.voidminersremastered.VoidMinersRemastered;
+import nadiendev.voidminersremastered.expansion.mining.MinerKind;
 import nadiendev.voidminersremastered.util.MiscUtil;
 import nadiendev.voidminersremastered.world.block.entity.MinerControllerBE;
 import nadiendev.voidminersremastered.world.block.entity.HaltReason;
@@ -42,6 +43,17 @@ public enum MinerProvider implements IServerDataProvider<BlockAccessor> {
 
         tag.putInt("Progress", miner.getProgress());
         tag.putInt("MaxProgress", miner.getMaxProgress());
+
+        // mining expansion: kind modifiers (Void Resourceful Laser), resonator, heat
+        if (!miner.getResonator().isEmpty() && miner.getResonatorCharges() > 0) {
+            tag.putString("Resonator", BuiltInRegistries.ITEM.getKey(miner.getResonator().getItem()).toString());
+            tag.putInt("ResonatorCharges", miner.getResonatorCharges());
+        }
+        tag.putFloat("Heat", miner.getHeat());
+        tag.putBoolean("NeedsKind", miner.isMissingKindModifier());
+        if (miner.kind() == MinerKind.LASER) {
+            tag.putString("Kinds", String.join(",", miner.getActiveKinds().stream().map(kind -> kind.id).toList()));
+        }
     }
 
     @Override

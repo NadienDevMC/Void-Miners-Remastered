@@ -1,6 +1,7 @@
 package nadiendev.voidminersremastered.datagen;
 
 import nadiendev.voidminersremastered.VoidMinersRemastered;
+import nadiendev.voidminersremastered.expansion.ExpansionModules;
 import nadiendev.voidminersremastered.init.CrystalSet;
 import nadiendev.voidminersremastered.init.SolarSet;
 import net.minecraft.core.HolderLookup;
@@ -32,6 +33,8 @@ public class ModItemTagGenerator extends ItemTagsProvider {
                 this.tag(common("gems/solar_" + set.name)).add(set.CRYSTAL.get());
             }
         }
+
+        ExpansionModules.forEach(module -> module.addItemTags((tag, item) -> this.tag(tag).add(item)));
     }
 
     private static TagKey<Item> common(String path) {

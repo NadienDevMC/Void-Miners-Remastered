@@ -18,6 +18,10 @@
     "voidminersremastered:solar_rosarium_weather_modifier",
     "voidminersremastered:solar_ultimate_efficiency_modifier",
     "voidminersremastered:solar_ultimate_weather_modifier",
-    "voidminersremastered:null_modifier"
+    "voidminersremastered:null_modifier",
+    "voidminersremastered:hydro_coolant_vent",
+    "voidminersremastered:frost_coolant_vent",
+    "voidminersremastered:cryo_coolant_vent",
+    "voidminersremastered:stasis_coolant_vent"
   ]
 }

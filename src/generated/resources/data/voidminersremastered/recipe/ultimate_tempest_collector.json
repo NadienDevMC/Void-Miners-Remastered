@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "tempest_collector.ultimate"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "voidminersremastered:ultimate_block",
+    "C": "minecraft:nether_star",
+    "O": "minecraft:obsidian",
+    "P": "voidminersremastered:rosarium_tempest_collector",
+    "X": "minecraft:lightning_rod"
+  },
+  "pattern": [
+    "CXC",
+    "XPX",
+    "BOB"
+  ],
+  "result": {
+    "id": "voidminersremastered:ultimate_tempest_collector"
+  }
+}

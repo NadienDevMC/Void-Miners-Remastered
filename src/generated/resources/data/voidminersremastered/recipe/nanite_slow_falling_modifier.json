@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "nanobot_effect.slow_falling"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "minecraft:feather",
+    "I": "minecraft:phantom_membrane",
+    "N": "voidminersremastered:null_modifier"
+  },
+  "pattern": [
+    "GIG",
+    "INI",
+    "GIG"
+  ],
+  "result": {
+    "id": "voidminersremastered:nanite_slow_falling_modifier"
+  }
+}

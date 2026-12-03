@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "void_reservoir.citrinetine"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "voidminersremastered:citrinetine_block",
+    "C": "voidminersremastered:citrinetine",
+    "O": "minecraft:obsidian",
+    "P": "voidminersremastered:aurantium_void_reservoir",
+    "X": "minecraft:redstone_block"
+  },
+  "pattern": [
+    "CXC",
+    "XPX",
+    "BOB"
+  ],
+  "result": {
+    "id": "voidminersremastered:citrinetine_void_reservoir"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "resourceful_laser.modifier.botanic"
+    }
+  ],
+  "type": "voidminersremastered:miner",
+  "dimension": "minecraft:overworld",
+  "kind": "botanic",
+  "minTier": 2,
+  "output": {
+    "stack": {
+      "count": 1,
+      "id": "minecraft:red_tulip"
+    },
+    "weight": 2.0
+  }
+}

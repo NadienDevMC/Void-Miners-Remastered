@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "yield_oracle"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "minecraft:compass",
+    "P": "voidminersremastered:glass_panel",
+    "R": "voidminersremastered:rubetine"
+  },
+  "pattern": [
+    " P ",
+    "PCP",
+    " R "
+  ],
+  "result": {
+    "id": "voidminersremastered:yield_oracle"
+  }
+}

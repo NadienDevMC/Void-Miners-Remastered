@@ -1,6 +1,7 @@
 package nadiendev.voidminersremastered.datagen;
 
 import nadiendev.voidminersremastered.VoidMinersRemastered;
+import nadiendev.voidminersremastered.expansion.ExpansionModules;
 import nadiendev.voidminersremastered.init.ModBlocks;
 import nadiendev.voidminersremastered.init.CrystalSet;
 import nadiendev.voidminersremastered.init.SolarSet;
@@ -109,6 +110,8 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
         this.tag(MINER_MODIFIERS).add(ModBlocks.NULL_MOD.get());
 
         this.tag(SOLAR_MODIFIERS).add(ModBlocks.NULL_MOD.get());
+
+        ExpansionModules.forEach(module -> module.addBlockTags((tag, block) -> this.tag(tag).add(block)));
     }
 
     public static final TagKey<Block> MINER_MODIFIERS = create("miner_modifiers");

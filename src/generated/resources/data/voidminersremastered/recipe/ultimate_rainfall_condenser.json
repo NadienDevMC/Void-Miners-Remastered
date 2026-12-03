@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "tempest_collector.ultimate"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "voidminersremastered:ultimate_block",
+    "M": "voidminersremastered:rosarium_rainfall_condenser",
+    "W": "minecraft:prismarine_shard"
+  },
+  "pattern": [
+    "CWC",
+    "WMW",
+    "CWC"
+  ],
+  "result": {
+    "id": "voidminersremastered:ultimate_rainfall_condenser"
+  }
+}

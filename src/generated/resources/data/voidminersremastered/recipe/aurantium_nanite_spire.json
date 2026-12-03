@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "nanobot_beacon_area.aurantium"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "voidminersremastered:aurantium",
+    "F": "voidminersremastered:aurantium_frame",
+    "K": "voidminersremastered:aurantium_block",
+    "P": "voidminersremastered:rubetine_nanite_spire"
+  },
+  "pattern": [
+    "CKC",
+    "FPF",
+    "CKC"
+  ],
+  "result": {
+    "id": "voidminersremastered:aurantium_nanite_spire"
+  }
+}

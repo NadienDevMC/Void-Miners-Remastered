@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "cooling.hydro"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "N": "voidminersremastered:null_modifier",
+    "P": "minecraft:prismarine_shard"
+  },
+  "pattern": [
+    "IPI",
+    "PNP",
+    "IPI"
+  ],
+  "result": {
+    "id": "voidminersremastered:hydro_coolant_vent"
+  }
+}

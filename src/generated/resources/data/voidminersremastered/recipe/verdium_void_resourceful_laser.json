@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "resourceful_laser.verdium"
+    },
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "umbraline"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "voidminersremastered:verdium_block",
+    "C": "voidminersremastered:verdium_miner",
+    "G": "minecraft:glass",
+    "O": "minecraft:obsidian",
+    "T": "minecraft:diamond_pickaxe",
+    "U": "voidminersremastered:umbraline_shard"
+  },
+  "pattern": [
+    "UTU",
+    "GCG",
+    "BOB"
+  ],
+  "result": {
+    "id": "voidminersremastered:verdium_void_resourceful_laser"
+  }
+}

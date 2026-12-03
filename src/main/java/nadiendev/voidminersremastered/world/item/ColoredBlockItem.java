@@ -1,5 +1,6 @@
 package nadiendev.voidminersremastered.world.item;
 
+import nadiendev.voidminersremastered.expansion.mining.laser.KindModifierBlock;
 import nadiendev.voidminersremastered.util.CustomColorUtil;
 import nadiendev.voidminersremastered.world.block.MinerControllerBlock;
 import nadiendev.voidminersremastered.world.block.ModifierBlock;
@@ -33,6 +34,8 @@ public class ColoredBlockItem extends BlockItem {
             minerControllerBlock.appendControllerTooltip(tooltipAdder);
         } else if (getBlock() instanceof SolarControllerBlock solarControllerBlock) {
             solarControllerBlock.appendControllerTooltip(tooltipAdder);
+        } else if (getBlock() instanceof KindModifierBlock kindModifierBlock) {
+            kindModifierBlock.appendKindTooltip(tooltipAdder);
         }
 
         super.appendHoverText(stack, context, display, tooltipAdder, tooltipFlag);

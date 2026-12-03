@@ -34,5 +34,11 @@ public interface VoidMinerRecipeSchema {
         .optional(true)
         .alwaysWrite();
     
-    RecipeSchema SCHEMA = new RecipeSchema(ITEM, DIMENSION, MIN_TIER, WEIGHT, COUNT, ALLOW_HIGHER_TIERS);
+    /** Miner family: "ore" (Void Miner, default), "resource" (Stone Modifier), "botanic" (Botanic Modifier), "mob" (Mob Drops Modifier) on a Void Resourceful Laser. */
+    RecipeKey<String> KIND = StringComponent.STRING
+        .key("kind", ComponentRole.OTHER)
+        .optional("ore")
+        .alwaysWrite();
+
+    RecipeSchema SCHEMA = new RecipeSchema(ITEM, DIMENSION, MIN_TIER, WEIGHT, COUNT, ALLOW_HIGHER_TIERS, KIND);
 }

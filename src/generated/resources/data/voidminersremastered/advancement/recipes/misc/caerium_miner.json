@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "void_miner.caerium"
+    }
+  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
     "hasItem": {

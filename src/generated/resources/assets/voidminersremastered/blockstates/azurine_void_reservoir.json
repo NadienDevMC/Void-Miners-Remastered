@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "voidminersremastered:block/azurine_void_reservoir",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "voidminersremastered:block/azurine_void_reservoir"
+    },
+    "facing=south": {
+      "model": "voidminersremastered:block/azurine_void_reservoir",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "voidminersremastered:block/azurine_void_reservoir",
+      "y": 270
+    }
+  }
+}

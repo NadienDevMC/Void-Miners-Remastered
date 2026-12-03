@@ -110,6 +110,15 @@ repositories {
     maven {
         url 'https://jitpack.io'
     }
+
+    // Fractal (creative tab sub-categories)
+    maven {
+        name = 'isImmenselyGay'
+        url = 'https://maven.is-immensely.gay/releases'
+        content {
+            includeGroup 'de.dafuqs'
+        }
+    }
 }
 
 dependencies {
@@ -125,7 +134,12 @@ dependencies {
     compileOnly "mezz.jei:jei-${mcversion}-neoforge-api:${jei_version}"
     runtimeOnly "mezz.jei:jei-${mcversion}-neoforge:${jei_version}"
 
+    // Jade
     implementation "curse.maven:jade-324717:${jade_version_id}"
+
+    // Fractal (creative tab sub-categories), embedded in the mod jar with jar-in-jar
+    implementation "de.dafuqs:fractal-neoforge:${fractal_version}"
+    jarJar "de.dafuqs:fractal-neoforge:[${fractal_version}]"
 }
 
 tasks.withType(ProcessResources).configureEach {

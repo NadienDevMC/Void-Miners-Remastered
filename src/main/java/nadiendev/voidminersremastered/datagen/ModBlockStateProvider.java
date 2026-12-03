@@ -1,6 +1,7 @@
 package nadiendev.voidminersremastered.datagen;
 
 import nadiendev.voidminersremastered.VoidMinersRemastered;
+import nadiendev.voidminersremastered.expansion.ExpansionModules;
 import nadiendev.voidminersremastered.init.CrystalSet;
 import nadiendev.voidminersremastered.init.ModBlocks;
 import nadiendev.voidminersremastered.init.SolarSet;
@@ -57,10 +58,17 @@ public class ModBlockStateProvider extends ModelProvider {
     }
 
     @Override
+    protected Stream<? extends Holder<Block>> getKnownBlocks() {
+        return super.getKnownBlocks()
+                .filter(holder -> !ExpansionModules.ownsModels(holder.getKey().identifier()));
+    }
+
+    @Override
     protected Stream<? extends Holder<Item>> getKnownItems() {
         return BuiltInRegistries.ITEM.listElements()
                 .filter(holder -> holder.getKey().identifier().getNamespace().equals(this.modId))
-                .filter(holder -> holder.value() instanceof BlockItem);
+                .filter(holder -> holder.value() instanceof BlockItem)
+                .filter(holder -> !ExpansionModules.ownsModels(holder.getKey().identifier()));
     }
 
     @Override

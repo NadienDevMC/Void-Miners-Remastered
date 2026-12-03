@@ -1,5 +1,6 @@
 package nadiendev.voidminersremastered.world.block;
 
+import nadiendev.voidminersremastered.config.FeatureConfig;
 import nadiendev.voidminersremastered.config.SolarConfigLoader;
 import nadiendev.voidminersremastered.init.ModItems;
 import nadiendev.voidminersremastered.util.CustomColorUtil;
@@ -79,6 +80,13 @@ public class SolarControllerBlock extends ColoredBlock implements EntityBlock {
 
         if (pLevel.isClientSide()) {
             return InteractionResult.SUCCESS;
+        }
+
+        if (!FeatureConfig.isEnabled("solar_panel." + name)) {
+            if (pPlayer instanceof ServerPlayer serverPlayer) {
+                serverPlayer.sendSystemMessage(Component.translatable("tooltip.voidminersremastered.feature_disabled").withStyle(ChatFormatting.RED), true);
+            }
+            return InteractionResult.CONSUME;
         }
 
         if (pPlayer.isCrouching()) {

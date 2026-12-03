@@ -1,6 +1,9 @@
 package nadiendev.voidminersremastered.world.block;
 
+import nadiendev.voidminersremastered.config.FeatureConfig;
 import nadiendev.voidminersremastered.config.MinerConfigLoader;
+import nadiendev.voidminersremastered.expansion.mining.MinerKind;
+import nadiendev.voidminersremastered.expansion.mining.MiningHooks;
 import nadiendev.voidminersremastered.init.ModDataComponents;
 import nadiendev.voidminersremastered.init.ModItems;
 import nadiendev.voidminersremastered.util.EnergyFormatUtil;
@@ -33,13 +36,33 @@ import org.jetbrains.annotations.Nullable;
 import java.util.function.Consumer;
 
 public class MinerControllerBlock extends ColoredBlock implements EntityBlock {
-    final Identifier structure;
-    final String name;
+    protected final Identifier structure;
+    protected final String name;
 
     public MinerControllerBlock(Properties pProperties, Identifier structure, String name, CustomColorUtil color) {
         super(pProperties, color);
         this.structure = structure;
         this.name = name;
+    }
+
+    /** Miner family of this controller (the original Void Miner is ORE). */
+    public MinerKind kind() {
+        return MinerKind.ORE;
+    }
+
+    /** Tier name (crystal set name). */
+    public String tierName() {
+        return name;
+    }
+
+    /** On/off switch of this controller in voidminers-features.json5. */
+    public String featureKey() {
+        return kind().featureKey(name);
+    }
+
+    /** Energy / duration / consumption of this controller. */
+    public MinerConfigLoader.Config controllerConfig() {
+        return MinerConfigLoader.getInstance().getConfig(name);
     }
 
     // 26.1.2 replaced onRemove with affectNeighborsAfterRemoval, which only fires when the block
@@ -72,10 +95,15 @@ public class MinerControllerBlock extends ColoredBlock implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, BlockHitResult pHitResult) {
-        MinerControllerBE blockEntity = (MinerControllerBE) pLevel.getBlockEntity(pPos);
+        MinerControllerBE blockEntity = pLevel.getBlockEntity(pPos) instanceof MinerControllerBE be ? be : null;
 
         if (pLevel.isClientSide()) {
             return InteractionResult.SUCCESS;
+        }
+
+        if (!FeatureConfig.isEnabled(featureKey())) {
+            message(pPlayer, Component.translatable("tooltip.voidminersremastered.feature_disabled").withStyle(ChatFormatting.RED), true);
+            return InteractionResult.CONSUME;
         }
 
         if (pPlayer.isCrouching()) {
@@ -102,10 +130,21 @@ public class MinerControllerBlock extends ColoredBlock implements EntityBlock {
 
     @Override
     protected InteractionResult useItemOn(ItemStack pStack, BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand, BlockHitResult pHitResult) {
-        MinerControllerBE blockEntity = (MinerControllerBE) pLevel.getBlockEntity(pPos);
+        MinerControllerBE blockEntity = pLevel.getBlockEntity(pPos) instanceof MinerControllerBE be ? be : null;
+
+        // Yield Oracle and Void Resonators (mining expansion).
+        InteractionResult expansion = MiningHooks.useItemOnMiner(pStack, pLevel, pPlayer, pHand, blockEntity, featureKey());
+        if (expansion != null) {
+            return expansion;
+        }
 
         if (pLevel.isClientSide()) {
             return InteractionResult.SUCCESS;
+        }
+
+        if (!FeatureConfig.isEnabled(featureKey())) {
+            message(pPlayer, Component.translatable("tooltip.voidminersremastered.feature_disabled").withStyle(ChatFormatting.RED), true);
+            return InteractionResult.CONSUME;
         }
 
         if (pStack.is(ModItems.FACE_CONFIGURATOR.get()) && blockEntity != null) {
@@ -117,7 +156,7 @@ public class MinerControllerBlock extends ColoredBlock implements EntityBlock {
             return InteractionResult.CONSUME;
         }
 
-        if(pStack.getItem().components().get(ModDataComponents.MAX_STORAGE_UPGRADE_SLOTS.get()) != null) {
+        if(pStack.getItem().components().get(ModDataComponents.MAX_STORAGE_UPGRADE_SLOTS.get()) != null && blockEntity != null) {
             handleUpgrade(blockEntity, pPlayer, pStack, pHand, pLevel, pState, pPos);
             return InteractionResult.CONSUME;
         }
@@ -174,7 +213,7 @@ public class MinerControllerBlock extends ColoredBlock implements EntityBlock {
     }
 
     public void appendControllerTooltip(Consumer<Component> tooltipAdder) {
-        MinerConfigLoader.Config config = MinerConfigLoader.getInstance().getConfig(name);
+        MinerConfigLoader.Config config = controllerConfig();
 
         tooltipAdder.accept(Component.translatable("tooltip.voidminersremastered.controller.item.energy_per_tick", EnergyFormatUtil.format(config.energyConsumptionPerTick())).withStyle(ChatFormatting.YELLOW));
         tooltipAdder.accept(Component.translatable("tooltip.voidminersremastered.controller.item.duration", config.duration()).withStyle(ChatFormatting.GREEN));
@@ -185,9 +224,9 @@ public class MinerControllerBlock extends ColoredBlock implements EntityBlock {
     public void setPlacedBy(Level pLevel, BlockPos pPos, BlockState pState, @Nullable LivingEntity pPlacer, ItemStack pStack) {
         super.setPlacedBy(pLevel, pPos, pState, pPlacer, pStack);
 
-        MinerControllerBE controller = ((MinerControllerBE) pLevel.getBlockEntity(pPos));
+        MinerControllerBE controller = pLevel.getBlockEntity(pPos) instanceof MinerControllerBE be ? be : null;
         if (controller == null) {
-            controller = ((MinerControllerBE) this.newBlockEntity(pPos, pState));
+            controller = this.newBlockEntity(pPos, pState) instanceof MinerControllerBE be ? be : null;
         }
 
         if (controller != null) {

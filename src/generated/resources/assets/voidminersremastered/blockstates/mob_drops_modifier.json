@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "voidminersremastered:block/mob_drops_modifier"
+    }
+  }
+}

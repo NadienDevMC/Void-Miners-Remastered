@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "resourceful_laser.rosarium"
+    },
+    {
+      "type": "voidminersremastered:feature_enabled",
+      "feature": "umbraline"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "voidminersremastered:rosarium_block",
+    "C": "voidminersremastered:rosarium_miner",
+    "G": "minecraft:glass",
+    "O": "minecraft:obsidian",
+    "T": "minecraft:netherite_pickaxe",
+    "U": "voidminersremastered:umbraline_shard"
+  },
+  "pattern": [
+    "UTU",
+    "GCG",
+    "BOB"
+  ],
+  "result": {
+    "id": "voidminersremastered:rosarium_void_resourceful_laser"
+  }
+}
