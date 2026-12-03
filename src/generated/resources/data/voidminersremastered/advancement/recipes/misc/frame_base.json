@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:frame_base"
+        "recipes": "voidminersremastered:frame_base"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

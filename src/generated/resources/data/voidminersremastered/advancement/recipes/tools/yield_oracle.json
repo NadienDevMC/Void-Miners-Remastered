@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:yield_oracle"
+        "recipes": "voidminersremastered:yield_oracle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

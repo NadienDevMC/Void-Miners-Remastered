@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:nanite_weave_boots"
+        "recipes": "voidminersremastered:nanite_weave_boots"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:emerald_resonator"
+        "recipes": "voidminersremastered:emerald_resonator"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

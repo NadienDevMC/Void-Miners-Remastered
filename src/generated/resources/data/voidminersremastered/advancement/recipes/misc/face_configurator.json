@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:face_configurator"
+        "recipes": "voidminersremastered:face_configurator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

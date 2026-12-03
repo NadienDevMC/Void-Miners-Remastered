@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:nanite_night_vision_modifier"
+        "recipes": "voidminersremastered:nanite_night_vision_modifier"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

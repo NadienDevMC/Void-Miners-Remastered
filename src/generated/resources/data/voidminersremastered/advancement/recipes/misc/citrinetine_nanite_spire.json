@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:citrinetine_nanite_spire"
+        "recipes": "voidminersremastered:citrinetine_nanite_spire"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:solar_aurantium"
+        "recipes": "voidminersremastered:solar_aurantium"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

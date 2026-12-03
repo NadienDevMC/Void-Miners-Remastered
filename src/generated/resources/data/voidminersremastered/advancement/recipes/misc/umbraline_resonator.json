@@ -13,7 +13,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:umbraline_resonator"
+        "recipes": "voidminersremastered:umbraline_resonator"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

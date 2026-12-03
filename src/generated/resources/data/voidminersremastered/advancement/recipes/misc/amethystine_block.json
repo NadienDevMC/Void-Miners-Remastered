@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:amethystine_block"
+        "recipes": "voidminersremastered:amethystine_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

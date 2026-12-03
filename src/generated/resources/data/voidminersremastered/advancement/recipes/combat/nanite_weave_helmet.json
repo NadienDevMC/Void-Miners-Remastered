@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:nanite_weave_helmet"
+        "recipes": "voidminersremastered:nanite_weave_helmet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

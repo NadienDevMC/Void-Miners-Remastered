@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:caerium_miner"
+        "recipes": "voidminersremastered:caerium_miner"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

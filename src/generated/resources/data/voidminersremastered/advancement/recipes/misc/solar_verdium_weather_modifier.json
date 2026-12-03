@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:solar_verdium_weather_modifier"
+        "recipes": "voidminersremastered:solar_verdium_weather_modifier"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

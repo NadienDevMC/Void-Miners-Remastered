@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:storm_conduit"
+        "recipes": "voidminersremastered:storm_conduit"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:star_resonator"
+        "recipes": "voidminersremastered:star_resonator"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

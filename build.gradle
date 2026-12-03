@@ -122,7 +122,7 @@ repositories {
 }
 
 dependencies {
-    // KubeJS (compile only: no KubeJS build for 26.2 exists yet, so it is not put on the dev runtime)
+    // KubeJS (compile only: no KubeJS build for 26.3 exists yet, so it is not put on the dev runtime)
     compileOnly "dev.latvian.mods:rhino:${rhino_version}"
     compileOnly "dev.latvian.mods:kubejs-neoforge:${kubejs_version}"
 

@@ -8,9 +8,9 @@ import nadiendev.voidminersremastered.init.ModItems;
 import nadiendev.voidminersremastered.init.SolarSet;
 import nadiendev.voidminersremastered.server.recipe.MinerRecipe;
 import nadiendev.voidminersremastered.server.recipe.WeightedStack;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -21,7 +21,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 public class ModRecipeProvider extends RecipeProvider {
     public static final ResourceKey<Level> MINING = ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath("allthemodium", "mining"));
@@ -30,8 +29,8 @@ public class ModRecipeProvider extends RecipeProvider {
     private static final float GEM_WEIGHT_NETHER = 12f;
     private static final float GEM_WEIGHT_MINING = 16f;
 
-    protected ModRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
+    protected ModRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements);
     }
 
     /** Recipes of a disabled feature (voidminers-features.json5) are not loaded. */
@@ -649,25 +648,4 @@ public class ModRecipeProvider extends RecipeProvider {
 
     private static ResourceKey<Recipe<?>> recipeKey(String path) {
         return ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(VoidMinersRemastered.MODID, path));
-    }
-
-    /**
-     * 26.1.2: {@link RecipeProvider} no longer implements {@code DataProvider}; the {@code Runner} nested
-     * class is what gets registered with the {@link net.minecraft.data.DataGenerator}.
-     */
-    public static final class Runner extends RecipeProvider.Runner {
-        public Runner(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> registries) {
-            super(packOutput, registries);
-        }
-
-        @Override
-        protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-            return new ModRecipeProvider(registries, output);
-        }
-
-        @Override
-        public String getName() {
-            return "Void Miners Remastered Recipes";
-        }
-    }
-}
+    }}

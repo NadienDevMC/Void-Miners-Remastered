@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:nanite_weave_leggings"
+        "recipes": "voidminersremastered:nanite_weave_leggings"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

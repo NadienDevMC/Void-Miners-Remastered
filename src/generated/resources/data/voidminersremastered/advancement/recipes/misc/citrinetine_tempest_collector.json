@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:citrinetine_tempest_collector"
+        "recipes": "voidminersremastered:citrinetine_tempest_collector"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

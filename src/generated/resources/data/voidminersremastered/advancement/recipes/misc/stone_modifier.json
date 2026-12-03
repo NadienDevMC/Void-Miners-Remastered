@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:stone_modifier"
+        "recipes": "voidminersremastered:stone_modifier"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

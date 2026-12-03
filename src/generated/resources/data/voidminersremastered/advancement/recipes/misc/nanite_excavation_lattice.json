@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:nanite_excavation_lattice"
+        "recipes": "voidminersremastered:nanite_excavation_lattice"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

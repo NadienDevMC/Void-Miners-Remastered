@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:verdium_void_resourceful_laser"
+        "recipes": "voidminersremastered:verdium_void_resourceful_laser"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

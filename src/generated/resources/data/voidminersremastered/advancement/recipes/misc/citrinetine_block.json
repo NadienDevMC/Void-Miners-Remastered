@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:citrinetine_block"
+        "recipes": "voidminersremastered:citrinetine_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

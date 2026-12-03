@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:citrinetine_void_resourceful_laser"
+        "recipes": "voidminersremastered:citrinetine_void_resourceful_laser"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

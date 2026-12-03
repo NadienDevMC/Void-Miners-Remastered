@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:rosarium_void_resourceful_laser"
+        "recipes": "voidminersremastered:rosarium_void_resourceful_laser"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -88,7 +88,7 @@ public class NanobotBeaconBER implements BlockEntityRenderer<NanobotBeaconBE, Na
             pose.pushPose();
             // the beam rises from the cap on top of the controller
             pose.translate(state.beamX, 1, state.beamZ);
-            pose.mulPose(Axis.YP.rotationDegrees(state.beamAngle));
+            pose.rotate(Axis.YP.rotationDegrees(state.beamAngle));
             submitBeam(pose, collector, state.beamColor);
             pose.popPose();
             return;
@@ -143,7 +143,7 @@ public class NanobotBeaconBER implements BlockEntityRenderer<NanobotBeaconBE, Na
     private static void submitBeam(PoseStack pose, SubmitNodeCollector collector, int color) {
         for (int i = 0; i < 4; i++) {
             pose.pushPose();
-            pose.mulPose(Axis.YP.rotationDegrees(90 * i));
+            pose.rotate(Axis.YP.rotationDegrees(90 * i));
             pose.pushPose();
             pose.translate(-BEAM_WIDTH / 2, 0, -BEAM_WIDTH / 2);
             collector.submitCustomGeometry(pose, RenderTypes.debugQuads(), (p, buffer) -> quad(buffer, p, color));

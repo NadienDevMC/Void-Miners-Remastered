@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:dimensional_card"
+        "recipes": "voidminersremastered:dimensional_card"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

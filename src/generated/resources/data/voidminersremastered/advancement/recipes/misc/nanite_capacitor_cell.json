@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:nanite_capacitor_cell"
+        "recipes": "voidminersremastered:nanite_capacitor_cell"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

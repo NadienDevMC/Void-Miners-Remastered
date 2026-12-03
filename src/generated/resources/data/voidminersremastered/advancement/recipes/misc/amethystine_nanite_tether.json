@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:amethystine_nanite_tether"
+        "recipes": "voidminersremastered:amethystine_nanite_tether"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

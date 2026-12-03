@@ -2,6 +2,7 @@ package nadiendev.voidminersremastered.world.item;
 
 import nadiendev.voidminersremastered.config.ToolsConfigLoader;
 import nadiendev.voidminersremastered.world.block.entity.StructureDeconstructable;
+import net.minecraft.util.Prediction;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -115,7 +116,7 @@ public class StructureDeconstructorItem extends Item {
                     if (!self.isEmpty()) drops = List.of(self);
                 }
                 for (ItemStack drop : drops) {
-                    if (!drop.isEmpty()) player.getInventory().placeItemBackInInventory(drop.copy());
+                    if (!drop.isEmpty()) player.getInventory().placeItemBackInInventory(drop.copy(), Prediction.PREDICTED);
                 }
             }
 

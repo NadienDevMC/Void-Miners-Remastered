@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:solar_amethystine"
+        "recipes": "voidminersremastered:solar_amethystine"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

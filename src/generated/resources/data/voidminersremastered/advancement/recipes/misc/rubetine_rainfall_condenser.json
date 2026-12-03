@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:rubetine_rainfall_condenser"
+        "recipes": "voidminersremastered:rubetine_rainfall_condenser"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

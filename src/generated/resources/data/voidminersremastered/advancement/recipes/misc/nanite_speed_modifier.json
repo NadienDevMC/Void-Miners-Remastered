@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:nanite_speed_modifier"
+        "recipes": "voidminersremastered:nanite_speed_modifier"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

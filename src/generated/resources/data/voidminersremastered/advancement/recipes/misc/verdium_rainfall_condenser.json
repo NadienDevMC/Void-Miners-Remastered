@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:verdium_rainfall_condenser"
+        "recipes": "voidminersremastered:verdium_rainfall_condenser"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

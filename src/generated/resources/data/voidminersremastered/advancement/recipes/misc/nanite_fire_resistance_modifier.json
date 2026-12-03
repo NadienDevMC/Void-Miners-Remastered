@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:nanite_fire_resistance_modifier"
+        "recipes": "voidminersremastered:nanite_fire_resistance_modifier"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

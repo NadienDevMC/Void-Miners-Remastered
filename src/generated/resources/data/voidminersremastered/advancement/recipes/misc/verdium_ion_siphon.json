@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:verdium_ion_siphon"
+        "recipes": "voidminersremastered:verdium_ion_siphon"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

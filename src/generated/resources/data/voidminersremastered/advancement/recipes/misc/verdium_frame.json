@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:verdium_frame"
+        "recipes": "voidminersremastered:verdium_frame"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:nanite_excavator"
+        "recipes": "voidminersremastered:nanite_excavator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

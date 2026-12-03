@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:frost_coolant_vent"
+        "recipes": "voidminersremastered:frost_coolant_vent"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

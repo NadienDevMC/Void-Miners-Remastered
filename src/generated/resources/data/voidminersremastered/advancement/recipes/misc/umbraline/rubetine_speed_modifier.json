@@ -13,7 +13,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:umbraline/rubetine_speed_modifier"
+        "recipes": "voidminersremastered:umbraline/rubetine_speed_modifier"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

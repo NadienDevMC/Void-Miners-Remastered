@@ -7,22 +7,22 @@ import nadiendev.voidminersremastered.expansion.nanobot.NanobotEffect;
 import nadiendev.voidminersremastered.init.CrystalSet;
 import nadiendev.voidminersremastered.init.ModBlocks;
 import nadiendev.voidminersremastered.init.ModItems;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 /** Recipes of the nanobot module. Every recipe carries the FeatureEnabledCondition of its feature. */
 public class NanobotRecipeProvider extends RecipeProvider {
-    protected NanobotRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
+    protected NanobotRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements);
     }
 
     private static RecipeOutput feature(RecipeOutput output, String key) {
@@ -170,22 +170,4 @@ public class NanobotRecipeProvider extends RecipeProvider {
                 .pattern("DCD").pattern("CNC").pattern("DCD")
                 .define('D', Items.DIAMOND).define('C', moduleCrystal).define('N', ModBlocks.NULL_MOD.get())
                 .unlockedBy("has_crystal", this.has(moduleCrystal)).save(moduleOutput);
-    }
-
-    /** Registered with the DataGenerator (RecipeProvider itself is no longer a DataProvider in 26.1.2). */
-    public static final class Runner extends RecipeProvider.Runner {
-        public Runner(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> registries) {
-            super(packOutput, registries);
-        }
-
-        @Override
-        protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-            return new NanobotRecipeProvider(registries, output);
-        }
-
-        @Override
-        public String getName() {
-            return "Void Miners Nanobot Recipes";
-        }
-    }
-}
+    }}

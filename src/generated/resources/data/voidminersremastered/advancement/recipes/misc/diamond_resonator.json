@@ -13,7 +13,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:diamond_resonator"
+        "recipes": "voidminersremastered:diamond_resonator"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:ultimate_frame"
+        "recipes": "voidminersremastered:ultimate_frame"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

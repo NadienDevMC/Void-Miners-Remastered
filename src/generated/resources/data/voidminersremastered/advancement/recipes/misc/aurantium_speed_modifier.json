@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:aurantium_speed_modifier"
+        "recipes": "voidminersremastered:aurantium_speed_modifier"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:solar_caerium_block"
+        "recipes": "voidminersremastered:solar_caerium_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

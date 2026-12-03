@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:structure_deconstructor"
+        "recipes": "voidminersremastered:structure_deconstructor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

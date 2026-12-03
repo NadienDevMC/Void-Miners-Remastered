@@ -6,10 +6,10 @@ import nadiendev.voidminersremastered.expansion.mining.MinerKind;
 import nadiendev.voidminersremastered.expansion.mining.MiningContent;
 import nadiendev.voidminersremastered.init.CrystalSet;
 import nadiendev.voidminersremastered.init.ModBlocks;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
@@ -24,15 +24,14 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.conditions.ICondition;
 
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 /**
  * Crafting recipes of the mining module. Every recipe is behind voidminersremastered:feature_enabled conditions.
  * Existing recipes are not touched; the Umbraline modifier recipes are NEW alternative recipes with their own ids.
  */
 public class MiningRecipeProvider extends RecipeProvider {
-    protected MiningRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
+    protected MiningRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements);
     }
 
     private RecipeOutput when(String... features) {
@@ -142,25 +141,4 @@ public class MiningRecipeProvider extends RecipeProvider {
                 .define('R', bottom)
                 .unlockedBy("has_umbraline", this.has(umbraline))
                 .save(when("catalysts." + resonatorId, "umbraline"));
-    }
-
-    /**
-     * 26.1.2: {@link RecipeProvider} no longer implements {@code DataProvider}; the {@code Runner} is what is
-     * registered. Its name must differ from the core runner or datagen fails.
-     */
-    public static final class Runner extends RecipeProvider.Runner {
-        public Runner(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> registries) {
-            super(packOutput, registries);
-        }
-
-        @Override
-        protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-            return new MiningRecipeProvider(registries, output);
-        }
-
-        @Override
-        public String getName() {
-            return "Void Miners mining expansion recipes";
-        }
-    }
-}
+    }}

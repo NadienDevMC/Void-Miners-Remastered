@@ -3,7 +3,9 @@ package nadiendev.voidminersremastered.datagen;
 import nadiendev.voidminersremastered.VoidMinersRemastered;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraft.data.recipes.RecipeProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
 /**
  * 26.1.2: {@code GatherDataEvent} is abstract and split into {@code .Client} / {@code .Server}.
@@ -17,15 +19,18 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 @EventBusSubscriber(modid = VoidMinersRemastered.MODID)
 public class DataGenerators {
     @SubscribeEvent
+    public static void gatherRegistries(GatherDataRegistryEntriesEvent event) {
+        event.add(RecipeProvider.asBootstrap(ModRecipeProvider::new));
+        event.lootTable(ModLootTableProvider.entry());
+    }
+
+    @SubscribeEvent
     public static void gatherData(GatherDataEvent.Client event) {
         event.createProvider(ModBlockStateProvider::new);
         event.createProvider(ModItemModelProvider::new);
 
-        event.createProvider(ModRecipeProvider.Runner::new);
         event.createProvider(ModCompatRecipeProvider::new);
         event.createProvider(ModConnectedTexturesProvider::new);
-
-        event.createProvider(ModLootTableProvider::create);
 
         event.createProvider(ModBlockTagGenerator::new);
         event.createProvider(ModItemTagGenerator::new);

@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:aurantium_frame"
+        "recipes": "voidminersremastered:aurantium_frame"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:amethystine_nanite_spire"
+        "recipes": "voidminersremastered:amethystine_nanite_spire"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

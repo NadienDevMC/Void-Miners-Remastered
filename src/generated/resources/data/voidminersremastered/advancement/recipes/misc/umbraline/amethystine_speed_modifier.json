@@ -13,7 +13,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:umbraline/amethystine_speed_modifier"
+        "recipes": "voidminersremastered:umbraline/amethystine_speed_modifier"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

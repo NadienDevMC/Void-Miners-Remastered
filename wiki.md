@@ -1,6 +1,6 @@
 # KubeJS Integration - Void Miners Remastered
 
-**For Minecraft 26.2 / NeoForge.** Requires a KubeJS build for 26.2 (none was published yet when this port was made; the API was compiled against `26.1.2-8.0.8`, which itself needs
+**For Minecraft 26.3 / NeoForge.** Requires a KubeJS build for 26.3 (none was published yet when this port was made; the API was compiled against `26.1.2-8.0.8`, which itself needs
 NeoForge `26.1.2.84`+).
 
 > **Namespace notice:** recipes live under **`voidminersremastered`**, not `voidminers`.

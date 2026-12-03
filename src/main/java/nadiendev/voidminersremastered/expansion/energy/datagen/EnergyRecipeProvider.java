@@ -8,41 +8,23 @@ import nadiendev.voidminersremastered.expansion.energy.registry.EnergyBlocks;
 import nadiendev.voidminersremastered.expansion.energy.registry.EnergyItems;
 import nadiendev.voidminersremastered.init.CrystalSet;
 import nadiendev.voidminersremastered.init.ModBlocks;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 /** Recipes of the energy module; every one is wrapped in a feature_enabled condition. */
 public class EnergyRecipeProvider extends RecipeProvider {
-    protected EnergyRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
+    protected EnergyRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements);
     }
-
-    /** Wrapper registered with the data generator (RecipeProvider is no longer a DataProvider in 26.1.2). */
-    public static final class Runner extends RecipeProvider.Runner {
-        public Runner(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> registries) {
-            super(packOutput, registries);
-        }
-
-        @Override
-        protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-            return new EnergyRecipeProvider(registries, output);
-        }
-
-        @Override
-        public String getName() {
-            return "Energy Recipes: " + VoidMinersRemastered.MODID;
-        }
-    }
-
     private static RecipeOutput when(RecipeOutput output, String feature) {
         return output.withConditions(new FeatureEnabledCondition(feature));
     }

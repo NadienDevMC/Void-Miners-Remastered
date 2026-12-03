@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:nanite_weave_chestplate"
+        "recipes": "voidminersremastered:nanite_weave_chestplate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:azurine_frame"
+        "recipes": "voidminersremastered:azurine_frame"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

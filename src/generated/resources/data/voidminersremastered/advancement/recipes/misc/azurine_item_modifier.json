@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:azurine_item_modifier"
+        "recipes": "voidminersremastered:azurine_item_modifier"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

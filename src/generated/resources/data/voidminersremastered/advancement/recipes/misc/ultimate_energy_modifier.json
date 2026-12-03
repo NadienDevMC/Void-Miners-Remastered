@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:ultimate_energy_modifier"
+        "recipes": "voidminersremastered:ultimate_energy_modifier"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

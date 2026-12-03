@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:amethystine_void_resourceful_laser"
+        "recipes": "voidminersremastered:amethystine_void_resourceful_laser"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

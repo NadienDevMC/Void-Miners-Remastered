@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:ultimate_tempest_collector"
+        "recipes": "voidminersremastered:ultimate_tempest_collector"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

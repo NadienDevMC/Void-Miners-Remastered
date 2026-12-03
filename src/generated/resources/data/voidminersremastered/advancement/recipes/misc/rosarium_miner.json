@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:rosarium_miner"
+        "recipes": "voidminersremastered:rosarium_miner"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

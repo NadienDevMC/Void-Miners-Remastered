@@ -1,8 +1,8 @@
 # ⚡ Void Miners Remastered — Changelog
 
-## 🚀 [4.0.0-26.2] 02/12/2026 22:00
+## 🚀 [4.0.0-26.3] 02/12/2026 21:33
 
-Initial 26.2 Release
+Initial 26.3 Release
 
 ### Additions
 

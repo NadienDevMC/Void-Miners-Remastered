@@ -98,7 +98,7 @@ public class SolarControllerBER implements BlockEntityRenderer<SolarControllerBE
         if (state.renderBeam) {
             pose.pushPose();
             pose.translate(0.5f, 0, 0.5f);
-            pose.mulPose(Axis.YP.rotationDegrees(state.animationTime * 2.25f - 45f));
+            pose.rotate(Axis.YP.rotationDegrees(state.animationTime * 2.25f - 45f));
 
             submitBeam(pose, collector, new Vector3f(0f, 0f, 0f), state.beamColor, BEAM_LENGTH, BEAM_WIDTH);
 
@@ -111,7 +111,7 @@ public class SolarControllerBER implements BlockEntityRenderer<SolarControllerBE
         pose.pushPose();
         pose.translate(-state.previewXOffset, state.previewYOffset, -state.previewXOffset);
         pose.pushPose();
-        pose.mulPose(Axis.ZN.rotationDegrees(90));
+        pose.rotate(Axis.ZN.rotationDegrees(90));
 
         for (PreviewBlock block : state.preview) {
             pose.pushPose();
@@ -184,7 +184,7 @@ public class SolarControllerBER implements BlockEntityRenderer<SolarControllerBE
     private static void submitBeam(PoseStack pose, SubmitNodeCollector collector, Vector3f center, int color, float length, float width) {
         for (int i = 0; i < 4; i++) {
             pose.pushPose();
-            pose.mulPose(Axis.YP.rotationDegrees(90 * i));
+            pose.rotate(Axis.YP.rotationDegrees(90 * i));
             pose.pushPose();
             pose.translate(-width / 2, 0, -width / 2);
 

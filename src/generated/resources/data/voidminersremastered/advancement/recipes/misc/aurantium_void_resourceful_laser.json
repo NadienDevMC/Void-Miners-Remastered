@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:aurantium_void_resourceful_laser"
+        "recipes": "voidminersremastered:aurantium_void_resourceful_laser"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

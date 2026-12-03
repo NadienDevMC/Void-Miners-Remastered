@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:solar_azurine_block"
+        "recipes": "voidminersremastered:solar_azurine_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

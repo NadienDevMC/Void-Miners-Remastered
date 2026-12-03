@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:storage_upgrade_mk2"
+        "recipes": "voidminersremastered:storage_upgrade_mk2"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

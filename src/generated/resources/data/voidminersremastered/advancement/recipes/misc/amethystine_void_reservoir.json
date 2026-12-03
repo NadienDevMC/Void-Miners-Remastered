@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:amethystine_void_reservoir"
+        "recipes": "voidminersremastered:amethystine_void_reservoir"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

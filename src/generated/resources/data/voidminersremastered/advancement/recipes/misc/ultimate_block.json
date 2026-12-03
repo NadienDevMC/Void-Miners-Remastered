@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:ultimate_block"
+        "recipes": "voidminersremastered:ultimate_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

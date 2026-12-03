@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:rubetine_block"
+        "recipes": "voidminersremastered:rubetine_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

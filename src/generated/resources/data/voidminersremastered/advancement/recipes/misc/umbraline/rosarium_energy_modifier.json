@@ -13,7 +13,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:umbraline/rosarium_energy_modifier"
+        "recipes": "voidminersremastered:umbraline/rosarium_energy_modifier"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -13,7 +13,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:umbraline/azurine_item_modifier"
+        "recipes": "voidminersremastered:umbraline/azurine_item_modifier"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

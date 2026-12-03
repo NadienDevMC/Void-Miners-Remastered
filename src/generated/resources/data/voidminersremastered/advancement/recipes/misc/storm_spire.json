@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:storm_spire"
+        "recipes": "voidminersremastered:storm_spire"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

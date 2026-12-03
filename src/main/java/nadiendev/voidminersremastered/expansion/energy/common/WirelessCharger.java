@@ -8,7 +8,9 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.HandlerItemAccess;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 
 import java.lang.reflect.Method;
@@ -93,11 +95,12 @@ public final class WirelessCharger {
             Object result = getInventory.invoke(null, player);
             if (result instanceof Optional<?> optional && optional.isPresent()) {
                 Object equipped = getEquipped.invoke(optional.get());
-                if (equipped instanceof IItemHandlerModifiable items) {
-                    for (int slot = 0; slot < items.getSlots(); slot++) {
-                        ItemStack stack = items.getStackInSlot(slot);
-                        if (stack.isEmpty()) continue;
-                        add(targets, new SlotItemAccess(items, slot).getCapability(Capabilities.Energy.ITEM));
+                if (equipped instanceof ResourceHandler<?> raw) {
+                    @SuppressWarnings("unchecked")
+                    ResourceHandler<ItemResource> items = (ResourceHandler<ItemResource>) raw;
+                    for (int slot = 0; slot < items.size(); slot++) {
+                        if (items.getResource(slot).isEmpty()) continue;
+                        add(targets, new HandlerItemAccess(items, slot).getCapability(Capabilities.Energy.ITEM));
                     }
                 }
             }

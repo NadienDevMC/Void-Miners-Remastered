@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:void_cell"
+        "recipes": "voidminersremastered:void_cell"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

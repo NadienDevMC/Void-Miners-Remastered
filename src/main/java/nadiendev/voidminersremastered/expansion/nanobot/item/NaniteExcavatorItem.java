@@ -115,8 +115,9 @@ public class NaniteExcavatorItem extends Item implements NaniteGear {
     @Override
     public boolean canPerformAction(ItemInstance instance, ItemAbility itemAbility) {
         if (!(instance instanceof ItemStack stack) || !isPowered(stack)) return false;
-        return ItemAbilities.DEFAULT_SHOVEL_ACTIONS.contains(itemAbility)
-                || ItemAbilities.DEFAULT_AXE_ACTIONS.contains(itemAbility);
+        return itemAbility == ItemAbilities.SHOVEL_DIG
+                || itemAbility == ItemAbilities.SHOVEL_DOUSE
+                || itemAbility == ItemAbilities.AXE_DIG;
     }
 
     @Override

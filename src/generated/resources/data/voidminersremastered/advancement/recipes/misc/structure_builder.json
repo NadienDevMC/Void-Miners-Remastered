@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:structure_builder"
+        "recipes": "voidminersremastered:structure_builder"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:null_modifier"
+        "recipes": "voidminersremastered:null_modifier"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

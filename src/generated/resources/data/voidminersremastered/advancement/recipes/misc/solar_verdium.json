@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:solar_verdium"
+        "recipes": "voidminersremastered:solar_verdium"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

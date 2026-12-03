@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:verdium_nanite_tether"
+        "recipes": "voidminersremastered:verdium_nanite_tether"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:infinite_range_card"
+        "recipes": "voidminersremastered:infinite_range_card"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

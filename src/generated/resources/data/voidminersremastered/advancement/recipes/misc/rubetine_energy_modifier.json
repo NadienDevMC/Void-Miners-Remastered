@@ -19,7 +19,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "voidminersremastered:rubetine_energy_modifier"
+        "recipes": "voidminersremastered:rubetine_energy_modifier"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
