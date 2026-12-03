@@ -6,17 +6,17 @@
       "request": "launch",
       "name": "Client",
       "presentation": {
-        "group": "Mod Development - Void-Miners-Remasteredd",
+        "group": "Mod Development - r_1.21.1",
         "order": 0
       },
-      "projectName": "Void-Miners-Remasteredd",
+      "projectName": "r_1.21.1",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@C:\\Users\\SrNadien\\Documents\\Void-Miners-Remasteredd\\build\\moddev\\clientRunProgramArgs.txt"
+        "@C:\\Users\\SrNadien\\AppData\\Local\\Temp\\vm_push\\r_1.21.1\\build\\moddev\\clientRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@C:\\Users\\SrNadien\\Documents\\Void-Miners-Remasteredd\\build\\moddev\\clientRunVmArgs.txt",
-        "-Dfml.modFolders\u003dvoidminersremastered%%C:\\Users\\SrNadien\\Documents\\Void-Miners-Remasteredd\\bin\\main"
+        "@C:\\Users\\SrNadien\\AppData\\Local\\Temp\\vm_push\\r_1.21.1\\build\\moddev\\clientRunVmArgs.txt",
+        "-Dfml.modFolders\u003dvoidminersremastered%%C:\\Users\\SrNadien\\AppData\\Local\\Temp\\vm_push\\r_1.21.1\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run",
       "env": {},
@@ -28,17 +28,17 @@
       "request": "launch",
       "name": "Data",
       "presentation": {
-        "group": "Mod Development - Void-Miners-Remasteredd",
+        "group": "Mod Development - r_1.21.1",
         "order": 1
       },
-      "projectName": "Void-Miners-Remasteredd",
+      "projectName": "r_1.21.1",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@C:\\Users\\SrNadien\\Documents\\Void-Miners-Remasteredd\\build\\moddev\\dataRunProgramArgs.txt"
+        "@C:\\Users\\SrNadien\\AppData\\Local\\Temp\\vm_push\\r_1.21.1\\build\\moddev\\dataRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@C:\\Users\\SrNadien\\Documents\\Void-Miners-Remasteredd\\build\\moddev\\dataRunVmArgs.txt",
-        "-Dfml.modFolders\u003dvoidminersremastered%%C:\\Users\\SrNadien\\Documents\\Void-Miners-Remasteredd\\bin\\main"
+        "@C:\\Users\\SrNadien\\AppData\\Local\\Temp\\vm_push\\r_1.21.1\\build\\moddev\\dataRunVmArgs.txt",
+        "-Dfml.modFolders\u003dvoidminersremastered%%C:\\Users\\SrNadien\\AppData\\Local\\Temp\\vm_push\\r_1.21.1\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run",
       "env": {},
@@ -50,17 +50,17 @@
       "request": "launch",
       "name": "GameTestServer",
       "presentation": {
-        "group": "Mod Development - Void-Miners-Remasteredd",
+        "group": "Mod Development - r_1.21.1",
         "order": 2
       },
-      "projectName": "Void-Miners-Remasteredd",
+      "projectName": "r_1.21.1",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@C:\\Users\\SrNadien\\Documents\\Void-Miners-Remasteredd\\build\\moddev\\gameTestServerRunProgramArgs.txt"
+        "@C:\\Users\\SrNadien\\AppData\\Local\\Temp\\vm_push\\r_1.21.1\\build\\moddev\\gameTestServerRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@C:\\Users\\SrNadien\\Documents\\Void-Miners-Remasteredd\\build\\moddev\\gameTestServerRunVmArgs.txt",
-        "-Dfml.modFolders\u003dvoidminersremastered%%C:\\Users\\SrNadien\\Documents\\Void-Miners-Remasteredd\\bin\\main"
+        "@C:\\Users\\SrNadien\\AppData\\Local\\Temp\\vm_push\\r_1.21.1\\build\\moddev\\gameTestServerRunVmArgs.txt",
+        "-Dfml.modFolders\u003dvoidminersremastered%%C:\\Users\\SrNadien\\AppData\\Local\\Temp\\vm_push\\r_1.21.1\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run",
       "env": {},
@@ -72,17 +72,17 @@
       "request": "launch",
       "name": "Server",
       "presentation": {
-        "group": "Mod Development - Void-Miners-Remasteredd",
+        "group": "Mod Development - r_1.21.1",
         "order": 3
       },
-      "projectName": "Void-Miners-Remasteredd",
+      "projectName": "r_1.21.1",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
-        "@C:\\Users\\SrNadien\\Documents\\Void-Miners-Remasteredd\\build\\moddev\\serverRunProgramArgs.txt"
+        "@C:\\Users\\SrNadien\\AppData\\Local\\Temp\\vm_push\\r_1.21.1\\build\\moddev\\serverRunProgramArgs.txt"
       ],
       "vmArgs": [
-        "@C:\\Users\\SrNadien\\Documents\\Void-Miners-Remasteredd\\build\\moddev\\serverRunVmArgs.txt",
-        "-Dfml.modFolders\u003dvoidminersremastered%%C:\\Users\\SrNadien\\Documents\\Void-Miners-Remasteredd\\bin\\main"
+        "@C:\\Users\\SrNadien\\AppData\\Local\\Temp\\vm_push\\r_1.21.1\\build\\moddev\\serverRunVmArgs.txt",
+        "-Dfml.modFolders\u003dvoidminersremastered%%C:\\Users\\SrNadien\\AppData\\Local\\Temp\\vm_push\\r_1.21.1\\bin\\main"
       ],
       "cwd": "${workspaceFolder}\\run",
       "env": {},
